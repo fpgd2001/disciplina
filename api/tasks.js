@@ -28,7 +28,9 @@ module.exports = async (req, res) => {
   if (!authorized(req, res)) return;
   try {
     if (req.method === 'GET') {
-      const since = new Date(Date.now() - 36 * 3600 * 1000).toISOString();
+      // ?days=N trae también las hechas en los últimos N días (máx 30) para la revisión semanal.
+      const days = Math.min(30, Math.max(1.5, Number(new URL(req.url, 'http://x').searchParams.get('days')) || 1.5));
+      const since = new Date(Date.now() - days * 24 * 3600 * 1000).toISOString();
       const lists = await Promise.all(Object.entries(TASK_SOURCES).map(async ([key, src]) => {
         const notDone = src.statusType === 'status'
           ? { property: src.status, status: { does_not_equal: src.done } }

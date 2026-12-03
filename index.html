@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Disciplina</title>
+<title>Personaje</title>
 <meta name="theme-color" content="#0e0e10" id="metaTheme">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -37,847 +37,409 @@
 :root{
   --display:'Anton','Impact','Arial Narrow Bold',sans-serif;
   --body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --nav:64px;
+  --ok:#4fd16b; --dmg:#e8c35a; --brk:#ff3b4e;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--ink);font-family:var(--body)}
 body{
   min-height:100vh;
   background-image:repeating-linear-gradient(-60deg,transparent 0 26px,rgba(255,255,255,.018) 26px 27px);
-  padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + var(--nav) + 24px);
-  transition:background-color .3s;
+  padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 28px);
 }
-.wrap{max-width:480px;margin:0 auto}
-.view{display:none;flex-direction:column;gap:16px}
-.view.on{display:flex;animation:fade .25s ease-out}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wrap{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .skew{display:inline-block;transform:skewX(-12deg)}
 .skew>span{display:inline-block;transform:skewX(12deg)}
-
-/* Títulos de vista */
-.vt{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2px}
-.vt h1{font-family:var(--display);font-weight:400;font-size:40px;letter-spacing:.03em;text-transform:uppercase;line-height:1}
-.vt h1 em{font-style:normal;color:var(--acc)}
-.vt .sub{font-size:12px;color:var(--muted);font-weight:600;text-align:right}
 
 /* Header */
 .head{display:flex;justify-content:space-between;align-items:flex-start}
 .who .hello{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .who .name{font-family:var(--display);font-size:30px;letter-spacing:.02em;line-height:1.05;text-transform:uppercase}
 .lv{margin-top:6px;background:var(--ink);color:var(--bg);font-weight:800;font-size:11px;letter-spacing:.12em;padding:3px 10px}
-.date{text-align:right;line-height:1}
-.date .num{font-family:var(--display);font-size:52px;line-height:.9}
-.date .mon{font-family:var(--display);font-size:18px;color:var(--muted);margin-left:4px}
-.date .dow{margin-top:6px;background:var(--acc);color:var(--on-acc);font-weight:800;font-size:11px;letter-spacing:.16em;padding:4px 10px}
-.date .clock{font-size:12px;color:var(--muted);margin-top:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.gear{width:42px;height:42px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;color:var(--muted)}
+.gear svg{width:20px;height:20px}
 
-/* Hero */
-.hero{position:relative;background:var(--panel);border:1px solid var(--line);padding:20px 18px 22px;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-40px;top:-30px;width:170px;height:260px;background:var(--acc);opacity:.08;transform:rotate(24deg)}
-.target{display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap}
-.target b{font-family:var(--display);font-size:40px;font-weight:400;letter-spacing:.02em}
-.target small{color:var(--muted);font-size:13px}
+/* CTA revisión */
 .cta{
-  position:relative;display:block;width:100%;margin-top:18px;padding:22px 10px;
-  background:var(--acc);color:var(--on-acc);font-family:var(--display);font-size:34px;letter-spacing:.05em;
+  position:relative;display:block;width:100%;padding:18px 10px;
+  background:var(--acc);color:var(--on-acc);font-family:var(--display);font-size:28px;letter-spacing:.05em;
   transform:skewX(-8deg);box-shadow:6px 6px 0 #000, 6px 6px 0 1px var(--ink);
   transition:transform .08s, box-shadow .08s;
 }
 .cta span{display:inline-block;transform:skewX(8deg)}
+.cta small{display:block;font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.85;margin-top:2px}
 .cta:active{transform:skewX(-8deg) translate(4px,4px);box-shadow:2px 2px 0 #000}
-.cta.pulse{animation:pulse 1.2s ease-in-out 3}
-@keyframes pulse{50%{box-shadow:6px 6px 0 #000,0 0 0 8px color-mix(in srgb,var(--acc) 35%,transparent)}}
-.done{display:flex;align-items:center;gap:16px;margin-top:16px}
-.badge{flex:none;font-family:var(--display);width:78px;height:78px;display:grid;place-items:center;font-family:var(--display);font-size:52px;background:var(--ink);color:var(--bg);transform:skewX(-10deg)}
-.badge span{transform:skewX(10deg)}
-.badge.S{background:var(--hi);color:var(--on-hi)}
-.badge.A{background:var(--acc);color:var(--on-acc)}
-.done .t{font-family:var(--display);font-size:30px}
-.done .d{color:var(--muted);font-size:13px;margin-top:2px}
-.done .xp{color:var(--hi);font-weight:800;font-size:13px;margin-top:4px}
-
-.warn{background:var(--ink);color:var(--bg);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;transform:skewX(-8deg)}
+.warn{background:var(--ink);color:var(--bg);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;transform:skewX(-8deg);width:100%;text-align:left}
 .warn span{display:block;transform:skewX(8deg)}
+.doneline{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);padding:12px 14px;font-size:14px;font-weight:700;width:100%;text-align:left}
+.doneline em{font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--muted)}
 
-/* Stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:var(--panel);border:1px solid var(--line);padding:12px 12px 14px;border-top:3px solid var(--acc);text-align:left}
-.stat .v{font-family:var(--display);font-size:32px;line-height:1.1;margin-top:4px}
-.stat .v small{font-family:var(--body);font-size:12px;color:var(--muted);font-weight:600;margin-left:3px}
-.bar{height:6px;background:var(--panel2);margin-top:8px;overflow:hidden}
+/* Panel de personaje */
+.pane{position:relative;background:var(--panel);border:1px solid var(--line);padding:14px 12px 16px;overflow:hidden}
+.pane::before{content:"";position:absolute;left:50%;top:-40px;width:160px;height:420px;margin-left:-80px;background:var(--acc);opacity:.06;transform:rotate(18deg)}
+.grid{position:relative;display:grid;grid-template-columns:64px 1fr 64px;gap:10px}
+.col{display:flex;flex-direction:column;gap:10px}
+.weap{position:relative;display:flex;justify-content:center;gap:10px;margin-top:10px}
+.slot{position:relative;width:64px;height:64px;background:var(--bg);border:2px solid var(--q);color:var(--q);display:grid;place-items:center;
+  box-shadow:inset 0 0 16px color-mix(in srgb,var(--q) 28%,transparent)}
+.slot svg{width:32px;height:32px}
+.slot .dur{position:absolute;left:4px;right:4px;bottom:4px;height:4px;background:rgba(255,255,255,.08)}
+.slot .dur b{display:block;height:100%;background:var(--ok)}
+.slot.dmg .dur b{background:var(--dmg)}
+.slot.brk .dur b{background:var(--brk)}
+.slot.brk svg{color:var(--brk)}
+.slot.brk{animation:brk 1.8s ease-in-out infinite}
+@keyframes brk{50%{box-shadow:inset 0 0 22px color-mix(in srgb,var(--brk) 45%,transparent)}}
+.slot.lock{--q:var(--line);color:var(--line);box-shadow:none}
+.slot.lock svg{opacity:.55}
+.slot .lk{position:absolute;right:3px;top:3px;width:12px;height:12px;color:var(--muted)}
+.slot.pop{animation:pop .5s ease-out}
+@keyframes pop{40%{transform:scale(1.15)}}
+.fig{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0}
+.fig svg{width:100%;max-width:140px;height:auto}
+.fig .lvl{font-family:var(--display);font-size:22px;letter-spacing:.06em}
+.bar{height:6px;background:var(--panel2);overflow:hidden;width:100%}
 .bar i{display:block;height:100%;background:var(--hi);transition:width .5s}
-
-/* Semana */
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.wd{text-align:center}
-.wd .l{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-bottom:5px}
-.wd.today .l{color:var(--acc)}
+.fig .bar{max-width:120px}
+.fig small{font-size:11px;color:var(--muted);font-weight:600}
 
 /* Cards */
 .card{background:var(--panel);border:1px solid var(--line);padding:16px 16px 14px}
 .card h2{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .card h2::before{content:"";width:10px;height:18px;background:var(--acc);transform:skewX(-14deg);flex:none}
-.card h2 .more{margin-left:auto;font-family:var(--body);font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700}
 .why{list-style:none;display:flex;flex-direction:column;gap:8px}
-.why li{display:flex;gap:10px;font-size:15px;font-weight:600;line-height:1.35}
-.why li::before{content:"";flex:none;width:7px;height:7px;margin-top:7px;background:var(--hi);transform:rotate(45deg)}
-.empty{font-size:13px;color:var(--muted);line-height:1.45}
-.tonight{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);padding:14px 16px}
-.tonight .tt{flex:1}
-.tonight b{font-family:var(--display);font-weight:400;font-size:19px;letter-spacing:.02em}
-.tonight .arr{color:var(--muted);font-size:20px}
+.why li{display:flex;gap:10px;font-size:14px;font-weight:600;line-height:1.4}
+.why li::before{content:"";flex:none;width:7px;height:7px;margin-top:6px;background:var(--hi);transform:rotate(45deg)}
 
-/* Noche */
-.night{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.night div{border-left:2px solid var(--line);padding-left:10px}
-.night b{display:block;font-family:var(--display);font-size:24px;font-weight:400}
-.night small{font-size:11px;color:var(--muted);line-height:1.3;display:block}
-.note{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.45}
-.note b{color:var(--ink)}
-.checks{list-style:none}
-.checks li{border-bottom:1px solid var(--line)}
-.checks li:last-child{border-bottom:0}
-.checks label{display:flex;align-items:center;gap:12px;padding:12px 0;font-size:15px;font-weight:600}
-.checks input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;border:2px solid var(--line);transform:skewX(-10deg);display:grid;place-items:center}
-.checks input:checked{background:var(--acc);border-color:var(--acc)}
-.checks input:checked::after{content:"✓";color:var(--on-acc);font-weight:800;font-size:13px;transform:skewX(10deg)}
-.checks input:checked+span{color:var(--muted);text-decoration:line-through}
-
-/* Registro */
-.hist{list-style:none}
-.hist li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
-.hist li:last-child{border-bottom:0}
-.hist .day{width:92px;color:var(--muted);font-weight:600;font-size:13px;text-transform:capitalize}
-.hist .tm{flex:1;font-variant-numeric:tabular-nums;font-weight:600}
-.hist .tag{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--muted);border:1px solid var(--line);padding:2px 5px;margin-left:6px;vertical-align:1px}
-.hist li.off{opacity:.45}
-.mini{width:30px;height:24px;display:grid;place-items:center;font-family:var(--display);font-size:16px;background:var(--panel2);color:var(--muted);transform:skewX(-10deg);margin:0 auto}
-.mini.S{background:var(--hi);color:var(--on-hi)}
-.mini.A{background:var(--acc);color:var(--on-acc)}
-.mini.B,.mini.C,.mini.D{background:var(--ink);color:var(--bg)}
-.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-
-/* Logros */
-.plat{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);padding:18px}
-.plat .big{font-family:var(--display);font-size:56px;line-height:1}
-.plat .big small{font-size:24px;color:var(--muted)}
-.plat .bar{height:10px}
-.plat.won{border-color:var(--hi)}
-.plat .trophy{position:absolute;right:16px;top:16px;width:64px;height:64px;opacity:.9}
-.achs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.ach{background:var(--panel);padding:14px 12px;border:1px solid var(--line);display:flex;gap:12px;align-items:center;opacity:.45}
-.ach.on{opacity:1;border-color:var(--hi)}
-.ach .ic{flex:none;width:44px;height:44px;display:grid;place-items:center;font-family:var(--display);font-size:17px;background:var(--panel2);color:var(--muted);transform:skewX(-10deg)}
-.ach.on .ic{background:var(--hi);color:var(--on-hi)}
-.ach .ic span{transform:skewX(10deg)}
-.ach .n{font-size:13px;font-weight:800;line-height:1.2}
-.ach .h{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.3}
-.ach.platino{grid-column:1/-1}
-
-/* Forms */
-.f{margin-bottom:14px}
-.f>label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
-.f input,.f textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;padding:11px 12px;border-radius:0;-webkit-appearance:none;appearance:none}
-.f input:focus,.f textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
-.f textarea{min-height:130px;font-size:15px;line-height:1.4}
-.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
-.row{display:flex;gap:10px}
-.row>*{flex:1;min-width:0}
-.chk{display:flex;align-items:center;gap:10px;font-size:14px}
-.chk input{width:20px;height:20px;accent-color:var(--acc)}
-.btn{display:block;width:100%;padding:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;background:var(--acc);color:var(--on-acc);margin-top:8px}
-.btn.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
-.btn.dng{background:transparent;color:var(--acc);border:1px solid var(--acc-d)}
-.err{color:var(--acc);font-size:13px;font-weight:700;min-height:18px;margin-top:6px}
-
-/* Selector de tema */
-.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.th{position:relative;padding:12px 10px 10px;border:2px solid var(--line);text-align:left;overflow:hidden}
-.th.sel{border-color:var(--ink)}
-.th .sw{height:44px;margin-bottom:8px;position:relative;overflow:hidden}
-.th .sw i{position:absolute;inset:0 -20% 0 45%;transform:skewX(-20deg)}
-.th .nm{font-family:var(--display);font-size:16px;letter-spacing:.05em;text-transform:uppercase}
-.th .ck{position:absolute;top:6px;right:8px;font-weight:800;font-size:13px;display:none}
-.th.sel .ck{display:block}
-
-/* Barra inferior */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.nav .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);height:var(--nav)}
-.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;position:relative}
-.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.nav button.on{color:var(--ink)}
-.nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;background:var(--acc);transform:skewX(-20deg)}
-.nav .dot{position:absolute;top:10px;right:calc(50% - 16px);width:8px;height:8px;background:var(--acc);border-radius:50%;display:none}
-.nav .dot.show{display:block}
+/* Inventario */
+.inv{list-style:none}
+.inv li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.inv li:last-child{border-bottom:0}
+.inv .ic{flex:none;width:36px;height:36px;border:1px solid var(--q);color:var(--q);display:grid;place-items:center;background:var(--bg)}
+.inv .ic svg{width:20px;height:20px}
+.inv .tx{flex:1;min-width:0}
+.inv b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv small{font-size:12px;color:var(--muted);font-weight:600}
+.inv .du{flex:none;font-family:var(--display);font-size:18px;text-align:right}
+.inv .du small{display:block;font-family:var(--body);font-size:10px;letter-spacing:.1em}
 
 /* Overlays */
 .ov{position:fixed;inset:0;z-index:50;display:none}
 .ov.show{display:block}
-.splash{background:var(--acc);overflow:hidden}
-.splash .slab{position:absolute;left:-20%;right:-20%;top:28%;height:44%;background:var(--slab);transform:rotate(-8deg)}
-.splash .inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:10px}
-.splash .rk{font-family:var(--display);font-size:150px;line-height:.9;color:#fff;animation:slam .45s cubic-bezier(.2,1.6,.4,1)}
-.splash .rk.S{color:var(--hi)}
-.splash .rl{font-family:var(--display);font-size:22px;letter-spacing:.2em;color:#fff}
-.splash .xp{color:var(--hi);font-weight:800;letter-spacing:.14em;font-size:14px}
-.splash .msg{margin-top:26px;max-width:340px;font-size:18px;font-weight:700;line-height:1.35;color:#fff}
-.splash .tap{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 24px);left:0;right:0;text-align:center;font-size:11px;letter-spacing:.2em;color:var(--on-acc);opacity:.75;font-weight:700}
-.splash.show .slab{animation:swipe .35s ease-out}
-@keyframes slam{from{transform:scale(2.4) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}
-@keyframes swipe{from{transform:rotate(-8deg) translateX(-110%)}to{transform:rotate(-8deg)}}
-
 .sheet{background:rgba(0,0,0,.72)}
 .sheet .box{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--panel);border-top:3px solid var(--acc);padding:20px 16px calc(env(safe-area-inset-bottom) + 20px)}
 .sheet .box>*{max-width:480px;margin-left:auto;margin-right:auto}
 .sheet h3{font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
 .sheet .sd{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.45}
-
-/* Onboarding */
-.onb{background:var(--bg);overflow:auto;z-index:60;background-image:repeating-linear-gradient(-60deg,transparent 0 26px,rgba(255,255,255,.018) 26px 27px)}
-.onb .in{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 20px)}
-.steps{display:flex;gap:6px;margin-bottom:26px}
-.steps i{flex:1;height:4px;background:var(--line);transform:skewX(-20deg)}
-.steps i.on{background:var(--acc)}
-.onb .kick{font-size:11px;letter-spacing:.22em;font-weight:800;color:var(--acc);text-transform:uppercase}
-.onb h2{font-family:var(--display);font-weight:400;font-size:44px;line-height:1.02;text-transform:uppercase;margin:6px 0 12px;letter-spacing:.01em}
-.onb p.lead{font-size:15px;line-height:1.5;color:var(--muted);margin-bottom:22px}
-.onb p.lead b{color:var(--ink)}
-.onb .body{flex:1}
-.onb .acts{display:flex;gap:10px;margin-top:20px}
-.onb .acts .btn{margin-top:0}
-.onb .acts .sec{flex:0 0 34%}
-.tut{background:var(--panel);border:1px solid var(--line);padding:14px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start}
-.tut .n{flex:none;width:34px;height:34px;display:grid;place-items:center;font-family:var(--display);font-size:20px;background:var(--acc);color:var(--on-acc);transform:skewX(-10deg)}
-.tut .n span{transform:skewX(10deg)}
-.tut b{display:block;font-size:14px;margin-bottom:3px}
-.tut div div{font-size:13px;color:var(--muted);line-height:1.45}
-.ranks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 18px}
-.ranks div{text-align:center;font-size:11px;color:var(--muted);font-weight:600;line-height:1.3}
-.ranks .mini{margin-bottom:6px}
-.paper{background:#f7f3e8;color:#1b1b1b;padding:18px;transform:rotate(-2deg);box-shadow:4px 6px 0 rgba(0,0,0,.5);margin:6px 8px 20px;text-align:center}
-.paper small{display:block;font-size:11px;letter-spacing:.2em;font-weight:800;color:#6b665a}
-.paper b{font-family:var(--display);font-weight:400;font-size:44px;letter-spacing:.2em}
-
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + var(--nav) + 16px);transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:10px 16px;z-index:80;display:none;white-space:nowrap}
-
-/* ===== v3 ===== */
-.stats.four{grid-template-columns:repeat(2,1fr)}
-.stat.money .v{color:var(--hi)}
-.stat .cap{font-size:11px;color:var(--muted);font-weight:600;margin-top:6px}
-
-/* Hoy (inicio) */
-.today-list{list-style:none;display:flex;flex-direction:column}
-.today-list li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
-.today-list li:last-child{border-bottom:0}
-.today-list .hm{width:48px;flex:none;font-family:var(--display);font-size:17px;color:var(--muted)}
-.today-list .hm.now{color:var(--acc)}
-.today-list .tx{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pill{flex:none;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
-.pill.late{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
-.pill.alta{color:var(--acc);border-color:var(--acc-d)}
-
-/* Agenda */
-.ag-date{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ag-date button{width:40px;height:40px;border:1px solid var(--line);background:var(--panel);font-size:18px;font-weight:800}
-.ag-date .d{flex:1;text-align:center}
-.ag-date .d b{display:block;font-family:var(--display);font-weight:400;font-size:26px;text-transform:uppercase;letter-spacing:.03em}
-.ag-date .d small{font-size:12px;color:var(--muted);font-weight:600}
-.events{list-style:none}
-.events li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.events li:last-child{border-bottom:0}
-.events .t{width:62px;flex:none;font-variant-numeric:tabular-nums}
-.events .t b{display:block;font-weight:800;font-size:15px}
-.events .t small{color:var(--muted);font-size:12px;font-weight:600}
-.events .n{flex:1;min-width:0;border-left:3px solid var(--acc);padding-left:10px}
-.events .n b{display:block;font-size:15px;line-height:1.3}
-.events .n small{color:var(--muted);font-size:12px}
-.events li.past{opacity:.45}
-.events li.allday .n{border-left-color:var(--hi)}
-.tasks{list-style:none}
-.tasks li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
-.tasks li:last-child{border-bottom:0}
-.tbox{flex:none;width:24px;height:24px;margin-top:1px;border:2px solid var(--muted);transform:skewX(-10deg);display:grid;place-items:center}
-.tbox.on{background:var(--acc);border-color:var(--acc)}
-.tbox.on::after{content:"✓";color:var(--on-acc);font-weight:800;font-size:14px;transform:skewX(10deg)}
-.tbox.busy{opacity:.4}
-.tasks .tt{flex:1;min-width:0}
-.tasks .tt b{display:block;font-size:15px;font-weight:600;line-height:1.3}
-.tasks li.done .tt b{text-decoration:line-through;color:var(--muted)}
-.tasks .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
-.tasks .xpg{flex:none;font-size:11px;font-weight:800;color:var(--hi);margin-top:3px}
-.grp{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:14px 0 2px}
-.grp:first-child{margin-top:0}
-.grp.late{color:var(--acc)}
-.fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + var(--nav) + 16px);z-index:30;width:58px;height:58px;background:var(--acc);color:var(--on-acc);font-family:var(--display);font-size:34px;line-height:1;transform:skewX(-8deg);box-shadow:4px 4px 0 #000;display:none}
-.fab span{display:inline-block;transform:skewX(8deg)}
-.fab.show{display:block}
-.setup{border:1px dashed var(--line);padding:16px;background:var(--panel)}
-.setup b{display:block;font-family:var(--display);font-weight:400;font-size:22px;text-transform:uppercase;margin-bottom:6px}
-.setup p{font-size:13px;color:var(--muted);line-height:1.5}
-.syncline{font-size:11px;color:var(--muted);text-align:center;letter-spacing:.06em}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
-.seg button{padding:11px;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.btn{display:block;width:100%;padding:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;background:var(--acc);color:var(--on-acc);margin-top:8px}
+.btn.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin-bottom:16px}
+.seg button{padding:11px;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .seg button.on{background:var(--acc);color:var(--on-acc)}
-.f select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;padding:11px 12px;border-radius:0;-webkit-appearance:none;appearance:none}
+.f{display:block;margin-bottom:12px}
+.f span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+.in,.f input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;padding:11px 12px;border-radius:0;-webkit-appearance:none;appearance:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-/* Fondo y premios */
-.fund{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--hi);padding:16px}
-.fund .big{font-family:var(--display);font-size:48px;line-height:1;color:var(--hi)}
-.fund .big small{font-size:20px;color:var(--muted)}
-.fund .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.fund .row3 div{border-left:2px solid var(--line);padding-left:10px}
-.fund .row3 b{display:block;font-family:var(--display);font-weight:400;font-size:20px}
-.fund .row3 small{font-size:11px;color:var(--muted)}
-.rewards{list-style:none}
-.rewards li{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
-.rewards li:last-child{border-bottom:0}
-.rewards .rw{flex:1;min-width:0}
-.rewards .rw small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
-.rewards .rw b{display:block;font-size:15px;margin-top:2px}
-.rewards li.lock .rw b{color:var(--muted)}
-.rewards .st{flex:none;font-size:11px;font-weight:800;letter-spacing:.1em;padding:7px 10px;border:1px solid var(--line);color:var(--muted);text-transform:uppercase}
-.rewards .st.ready{background:var(--hi);color:var(--on-hi);border-color:var(--hi)}
-.rewards .st.got{color:var(--hi);border-color:var(--hi)}
-.lockmsg{font-size:12px;color:var(--muted);margin:-4px 0 12px;line-height:1.4}
-.conn{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.conn span{font-size:11px;font-weight:800;letter-spacing:.1em;padding:5px 8px;border:1px solid var(--line);color:var(--muted)}
-.conn span.ok{color:var(--hi);border-color:var(--hi)}
-.pw{position:relative}
-.pw input{padding-right:64px}
-.pw button{position:absolute;right:1px;top:1px;bottom:1px;width:58px;background:var(--panel2);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-left:1px solid var(--line)}
-#connMsg{color:var(--ink);line-height:1.45;white-space:pre-line}
+/* Revisión */
+.rv{border:1px solid var(--line);border-left:3px solid var(--q);background:var(--bg);padding:14px;margin-bottom:12px}
+.rvh{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--q)}
+.rvh svg{width:22px;height:22px;flex:none}
+.rvh b{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.rvh span{margin-left:auto;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.rq{font-size:13px;font-weight:700;margin:10px 0 8px}
+.rq small{font-weight:600;color:var(--muted)}
+.step{display:flex;align-items:stretch;border:1px solid var(--line);width:max-content}
+.step button{width:48px;font-size:22px;font-weight:800;background:var(--panel2)}
+.step output{min-width:64px;display:grid;place-items:center;font-family:var(--display);font-size:26px;padding:4px 0}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}
+.rate{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.rate button{padding:10px 0 8px;background:var(--panel2);border:1px solid var(--line);font-family:var(--display);font-size:20px;line-height:1;transform:skewX(-8deg)}
+.rate button small{display:block;font-family:var(--body);font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin-top:4px}
+.rate button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.rate button.on small{color:var(--on-acc)}
 
-.events li.grp-h{border:0;padding:12px 0 2px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:800}
-.events li.grp-h:first-child{padding-top:0}
-.events li.child{padding-left:26px;border-bottom:1px dashed var(--line)}
-.events li.child .t b{font-size:13px}
-.events li.k-eval .n{border-left-color:var(--hi)}
-.events li.k-trabajo .n{border-left-color:var(--ink)}
-.events .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
-.pill.k-eval{background:var(--hi);color:var(--on-hi);border-color:var(--hi)}
-.pill.k-clase{color:var(--acc);border-color:var(--acc-d)}
-.events li.routine{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink);padding:8px 0 4px;border:0}
-.events li.routine span{white-space:nowrap}
-.events li.routine b{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700}
-.events li.routine span.past{opacity:.4}
-.events li.nownext{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0 0 10px}
-.events li.nownext div{background:var(--panel2);padding:10px 12px;border-left:3px solid var(--acc)}
-.events li.nownext div:last-child{border-left-color:var(--line)}
-.events li.nownext small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:3px}
-.events li.nownext b{font-size:14px;line-height:1.25;display:block}
-/* Horario */
-.hk-pertel{--k:var(--acc)} .hk-u{--k:var(--hi)} .hk-study{--k:#4fc59a} .hk-meal{--k:var(--muted)} .hk-move{--k:var(--line)}
-.hz-days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.hz-days button{background:var(--panel);border:1px solid var(--line);padding:8px 0 7px;text-align:center}
-.hz-days b{display:block;font-family:var(--display);font-weight:400;font-size:20px;line-height:1}
-.hz-days small{font-size:11px;color:var(--muted);font-weight:700}
-.hz-days button.today{border-bottom:3px solid var(--acc)}
-.hz-days button.today b{color:var(--acc)}
-.hz-days button.on{background:var(--ink);border-color:var(--ink)}
-.hz-days button.on b,.hz-days button.on small{color:var(--bg)}
-.hz-list .n{border-left-color:var(--k)}
-.hz-list li.minor{padding:6px 0}
-.hz-list li.minor .t b,.hz-list li.minor .n b{font-size:13px;font-weight:600;color:var(--muted)}
-.hz-list li.minor .t small{display:none}
-.hz-list li.minor .n{border-left-style:dashed}
-.att{flex:none;align-self:center;width:46px;height:38px;border:2px solid var(--line);transform:skewX(-10deg);font-family:var(--display);font-size:18px;color:var(--muted);display:grid;place-items:center}
-.att.ok{background:var(--hi);border-color:var(--hi);color:var(--on-hi)}
-.att.late{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.att.miss{border-color:var(--acc);color:var(--acc)}
-.att:disabled{opacity:.3}
-.hz-grid{display:grid;grid-template-columns:22px repeat(6,1fr);gap:0 3px;--ph:20px}
-.hz-grid .hd{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-bottom:6px;text-align:center}
-.hz-grid .hd.on{color:var(--ink)}
-.hz-grid .hd.today{color:var(--acc)}
-.hz-times,.hz-col{position:relative;height:calc(17*var(--ph))}
-.hz-times span{position:absolute;right:3px;transform:translateY(-50%);font-size:9px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-.hz-col{display:block;text-align:left;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--ph))}
-.hz-col.on{outline:1px solid var(--muted);outline-offset:1px}
-.hz-blk{position:absolute;left:0;right:0;border-left:3px solid var(--k);background:color-mix(in srgb,var(--k) 30%,var(--panel));overflow:hidden;padding:2px 1px 0 3px;font-style:normal;font-size:8.5px;font-weight:800;line-height:1.15;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
-.hz-blk.hk-move{background:transparent;border-left-style:dotted}
-.hz-now{position:absolute;left:-2px;right:-2px;height:2px;background:var(--ink);z-index:2}
-.hz-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0;font-size:11px;color:var(--muted);font-weight:600}
-.hz-legend i{display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--k);transform:skewX(-14deg)}
+/* Detalle de ranura */
+.qname{font-family:var(--display);font-size:26px;letter-spacing:.03em;line-height:1.1}
+.qsub{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:4px 0 14px;text-transform:uppercase}
+.hist8{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;height:90px;margin:8px 0 4px}
+.hist8 div{background:var(--panel2);position:relative;min-height:3px}
+.hist8 div.cur{outline:1px dashed var(--muted)}
+.hist8l{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;font-size:9px;color:var(--muted);text-align:center;font-weight:700}
+
+/* Splash de recompensa */
+.splash{background:var(--acc);overflow:hidden}
+.splash .slab{position:absolute;left:-20%;right:-20%;top:22%;height:56%;background:var(--slab);transform:rotate(-8deg)}
+.splash.show .slab{animation:swipe .35s ease-out}
+.splash .inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:8px}
+.splash .pts{font-family:var(--display);font-size:96px;line-height:.9;color:var(--hi);animation:slam .45s cubic-bezier(.2,1.6,.4,1)}
+.splash .rl{font-family:var(--display);font-size:20px;letter-spacing:.2em;color:#fff}
+.splash ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px;color:#fff;font-weight:700;font-size:15px}
+.splash li em{font-style:normal;color:var(--hi);margin-left:6px}
+.splash .up{margin-top:14px;font-weight:800;font-size:15px;line-height:1.4;color:#fff}
+.splash .tap{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 24px);left:0;right:0;text-align:center;font-size:11px;letter-spacing:.2em;color:var(--on-acc);opacity:.75;font-weight:700}
+@keyframes slam{from{transform:scale(2.4) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes swipe{from{transform:rotate(-8deg) translateX(-110%)}to{transform:rotate(-8deg)}}
+
+/* Temas */
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.th{position:relative;padding:12px 8px;border:2px solid transparent;text-align:left}
+.th.sel{border-color:var(--ink)}
+.th .sw{width:100%;height:18px;transform:skewX(-14deg);position:relative;overflow:hidden}
+.th .sw i{position:absolute;right:0;top:0;bottom:0;width:30%}
+.th .nm{font-size:12px;font-weight:800;margin-top:8px;letter-spacing:.08em}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:10px 16px;z-index:80;display:none;white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="wrap">
-
-  <!-- ============ INICIO ============ -->
-  <section class="view on" id="v-inicio">
-    <header class="head">
-      <div class="who">
-        <div class="hello" id="hello">Buenos días</div>
-        <div class="name" id="name">—</div>
-        <div class="lv skew"><span id="lvTag">NV 1</span></div>
-      </div>
-      <div class="date">
-        <div><span class="num" id="dNum">--</span><span class="mon" id="dMon"></span></div>
-        <div class="dow skew"><span id="dDow"></span></div>
-        <div class="clock" id="clock"></div>
-      </div>
-    </header>
-
-    <section class="hero">
-      <div class="label">Objetivo de hoy</div>
-      <div class="target"><b id="tgt">05:45</b><small id="tgtNote">primera decisión del día</small></div>
-      <div id="heroBody"></div>
-    </section>
-
-    <div class="warn" id="warn" hidden><span>Comodín usado · Hoy no se falla</span></div>
-
-    <section class="stats four">
-      <div class="stat"><div class="label">Racha</div><div class="v" id="stStreak">0</div></div>
-      <div class="stat"><div class="label">Nivel</div><div class="v" id="stLevel">1</div><div class="bar"><i id="xpBar"></i></div></div>
-      <button class="stat" data-go="logros"><div class="label">Logros</div><div class="v" id="stAch">0</div><div class="bar"><i id="achBar"></i></div></button>
-      <button class="stat money" data-go="logros"><div class="label">Fondo</div><div class="v" id="stFund">S/ 0</div><div class="cap" id="stFundCap"></div></button>
-    </section>
-
-    <section class="card">
-      <h2>Hoy <button class="more" data-go="agenda">AGENDA ›</button></h2>
-      <ul class="today-list" id="todayList"></ul>
-    </section>
-
-    <section class="card">
-      <h2>Esta semana <button class="more" data-go="registro">VER TODO ›</button></h2>
-      <div class="week" id="week"></div>
-    </section>
-
-    <section class="card">
-      <h2>Tu por qué</h2>
-      <ul class="why" id="why"></ul>
-    </section>
-
-    <button class="tonight" data-go="noche">
-      <div class="tt"><div class="label">Esta noche</div><b id="tnLine">Celular fuera 21:45 · Cama 22:15</b></div>
-      <div class="arr">›</div>
-    </button>
-  </section>
-
-  <!-- ============ AGENDA ============ -->
-  <section class="view" id="v-agenda">
-    <div class="ag-date">
-      <button id="agPrev" aria-label="Día anterior">‹</button>
-      <div class="d"><b id="agDay">Hoy</b><small id="agSub"></small></div>
-      <button id="agNext" aria-label="Día siguiente">›</button>
+  <header class="head">
+    <div class="who">
+      <div class="hello" id="wkRange">—</div>
+      <div class="name" id="name">—</div>
+      <div class="lv skew"><span id="lvTag">NV 1</span></div>
     </div>
-    <div id="agSetup"></div>
-    <section class="card" id="agEventsCard">
-      <h2>Tu día <span class="more" id="agEvCount"></span></h2>
-      <ul class="events" id="agEvents"></ul>
-    </section>
-    <section class="card" id="agTasksCard">
-      <h2>Misiones <span class="more" id="agTaskCount"></span></h2>
-      <div id="agTasks"></div>
-    </section>
-    <div class="syncline" id="agSync"></div>
+    <button class="gear" id="openSet" aria-label="Ajustes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+    </button>
+  </header>
+
+  <div id="banner"></div>
+
+  <section class="pane">
+    <div class="grid">
+      <div class="col" id="colL"></div>
+      <div class="fig">
+        <svg viewBox="0 0 100 190" aria-hidden="true">
+          <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--hi)" stop-opacity=".35"/><stop offset="1" stop-color="var(--hi)" stop-opacity="0"/></linearGradient></defs>
+          <ellipse cx="50" cy="182" rx="34" ry="5" fill="#000" opacity=".5"/>
+          <path fill="url(#fg)" stroke="var(--line)" stroke-width="1.5" d="M50 8a15 15 0 0 1 0 30a15 15 0 0 1 0-30zM30 44h40l14 40-8 4-10-26v34l6 74h-14l-8-62-8 62H28l6-74V62L24 88l-8-4z"/>
+        </svg>
+        <div class="lvl" id="figLvl">NIVEL 1</div>
+        <div class="bar"><i id="lvBar" style="width:0"></i></div>
+        <small id="lvTxt"></small>
+      </div>
+      <div class="col" id="colR"></div>
+    </div>
+    <div class="weap" id="colB"></div>
   </section>
 
-  <!-- ============ HORARIO ============ -->
-  <section class="view" id="v-horario">
-    <div class="vt"><h1>Hora<em>rio</em></h1><div class="sub">Ciclo 2026-2<br>Semana tipo</div></div>
-    <ul class="events" id="hzNow"></ul>
-    <div class="hz-days" id="hzDays"></div>
-    <section class="card">
-      <h2><span id="hzDayTitle">Hoy</span> <span class="more" id="hzDayCount"></span></h2>
-      <ul class="events hz-list" id="hzList"></ul>
-    </section>
-    <section class="card">
-      <h2>Semana</h2>
-      <div class="hz-grid" id="hzGrid"></div>
-      <div class="hz-legend">
-        <span class="hk-pertel"><i></i>Pertel</span><span class="hk-u"><i></i>Universidad</span><span class="hk-study"><i></i>Estudio</span><span class="hk-meal"><i></i>Comidas</span>
-      </div>
-      <div class="seg" id="hzPlan"><button data-p="vigente">Vigente</button><button data-p="alternativa">Alternativa</button></div>
-      <p class="hint" id="hzPlanHint"></p>
-    </section>
-    <section class="sum">
-      <div class="stat"><div class="label">Pertel</div><div class="v" id="hzPertel">0<small>h</small></div></div>
-      <div class="stat"><div class="label">Clases</div><div class="v" id="hzU">0<small>h</small></div></div>
-      <div class="stat"><div class="label">Asistencia</div><div class="v" id="hzAtt">0<small>/0</small></div></div>
-    </section>
-    <p class="hint">Asistencia en prueba: toca el recuadro de una clase, Pertel o bloque de estudio para marcar ✓ asistí, T tarde o ✕ falté (otro toque lo limpia). Solo se guarda en este celular y no afecta XP, racha ni fondo.</p>
+  <section class="card">
+    <h2>Equipo</h2>
+    <ul class="inv" id="inv"></ul>
   </section>
 
-  <!-- ============ REGISTRO ============ -->
-  <section class="view" id="v-registro">
-    <div class="vt"><h1>Regis<em>tro</em></h1><div class="sub">Toca un día para<br>registrarlo a mano</div></div>
-    <section class="sum">
-      <div class="stat"><div class="label">Mejor racha</div><div class="v" id="rBest">0</div></div>
-      <div class="stat"><div class="label">Check-ins</div><div class="v" id="rTotal">0</div></div>
-      <div class="stat"><div class="label">Cumplidos</div><div class="v" id="rPct">0<small>%</small></div></div>
-    </section>
-    <section class="card">
-      <h2>Últimos 14 días</h2>
-      <ul class="hist" id="hist"></ul>
-    </section>
-    <p class="hint">S = hasta 5 min tarde · A = hasta 15 · B = hasta 30 · C = hasta 60 · D = más. Solo S y A cuentan como cumplido. Los días MANUAL dan la mitad de XP y cuentan para la racha, pero no suman soles al fondo.</p>
-  </section>
-
-  <!-- ============ NOCHE ============ -->
-  <section class="view" id="v-noche">
-    <div class="vt"><h1>Protocolo <em>nocturno</em></h1></div>
-    <section class="card">
-      <h2>Horarios</h2>
-      <div class="night">
-        <div><b id="nPhone">21:45</b><small>Celular fuera de la cama</small></div>
-        <div><b id="nBed">22:15</b><small>A dormir</small></div>
-        <div><b id="nWake">05:45</b><small>Alarma</small></div>
-      </div>
-      <div class="note" id="nSleep"></div>
-    </section>
-    <section class="card">
-      <h2>Checklist de hoy <span class="more" id="ckCount">0/4</span></h2>
-      <ul class="checks" id="checks"></ul>
-    </section>
-    <p class="hint">El checklist se reinicia cada día. Los horarios se cambian en Ajustes.</p>
-  </section>
-
-  <!-- ============ LOGROS ============ -->
-  <section class="view" id="v-logros">
-    <div class="vt"><h1>Lo<em>gros</em></h1></div>
-    <section class="fund">
-      <div class="label" id="fundLabel">Fondo del mes</div>
-      <div class="big" id="fundMonth">S/ 0<small>/104</small></div>
-      <div class="bar"><i id="fundBar"></i></div>
-      <div class="row3">
-        <div><b id="fundBal">S/ 0</b><small>Disponible</small></div>
-        <div><b id="fundTotal">S/ 0</b><small>Ganado total</small></div>
-        <div><b id="fundSpent">S/ 0</b><small>Canjeado</small></div>
-      </div>
-      <button class="btn sec" id="fundSpend" style="margin-top:14px">Registrar canje</button>
-    </section>
-    <section class="card">
-      <h2>Premios</h2>
-      <ul class="rewards" id="rewards"></ul>
-      <p class="hint" style="margin-top:8px">Los premios se definen en Ajustes. Cuando desbloquees un hito, cómpralo con el fondo y márcalo como cobrado.</p>
-    </section>
-    <section class="plat" id="platCard">
-      <svg class="trophy" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" id="trophy"><path d="M18 8h28v14a14 14 0 0 1-28 0z"/><path d="M18 14H8v4a10 10 0 0 0 10 10M46 14h10v4a10 10 0 0 1-10 10M32 36v10M22 56h20l-3-10H25z"/></svg>
-      <div class="label">Progreso a platino</div>
-      <div class="big" id="platNum">0<small>/0</small></div>
-      <div class="bar"><i id="platBar"></i></div>
-      <div class="hint" id="platHint"></div>
-    </section>
-    <div class="achs" id="achs"></div>
-  </section>
-
-  <!-- ============ AJUSTES ============ -->
-  <section class="view" id="v-ajustes">
-    <div class="vt"><h1>Ajus<em>tes</em></h1></div>
-    <section class="card">
-      <h2>Perfil</h2>
-      <div class="row">
-        <div class="f" style="flex:2"><label for="sName">Nombre</label><input id="sName" autocomplete="off"></div>
-        <div class="f"><label for="sAge">Edad</label><input id="sAge" type="number" inputmode="numeric" min="10" max="99"></div>
-      </div>
-      <div class="f"><label for="sGoals">Objetivos (uno por línea)</label><textarea id="sGoals" style="min-height:100px"></textarea></div>
-    </section>
-    <section class="card">
-      <h2>Horario</h2>
-      <div class="row">
-        <div class="f"><label for="sWake">Despertar</label><input type="time" id="sWake"></div>
-        <div class="f"><label for="sBed">Dormir</label><input type="time" id="sBed"></div>
-      </div>
-      <p class="hint">Lunes, martes y jueves la meta es 06:00 (no hay clase de 7). Esta hora vale para miércoles, viernes y sábado.</p>
-    </section>
-    <section class="card">
-      <h2>Conexión</h2>
-      <div class="conn" id="connState"></div>
-      <div class="f">
-        <label for="sKey">Clave de la app</label>
-        <div class="pw"><input id="sKey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="La misma que pusiste en Vercel (APP_KEY)"><button type="button" id="sKeyEye" aria-label="Mostrar clave">Ver</button></div>
-        <div class="err" id="connMsg" style="font-weight:600"></div>
-        <div class="hint">Conecta la app con tu Notion y tu Google Calendar. Sin la clave, la app funciona igual pero solo en este celular.</div>
-      </div>
-      <button class="btn sec" id="sTest">Probar conexión</button>
-    </section>
-    <section class="card">
-      <h2>Fondo</h2>
-      <p class="lockmsg" id="fundLock"></p>
-      <div class="row">
-        <div class="f"><label for="sPerS">S/ por S</label><input id="sPerS" type="number" inputmode="decimal" min="0" step="0.5"></div>
-        <div class="f"><label for="sPerA">S/ por A</label><input id="sPerA" type="number" inputmode="decimal" min="0" step="0.5"></div>
-        <div class="f"><label for="sCap">Techo mes</label><input id="sCap" type="number" inputmode="decimal" min="0" step="1"></div>
-      </div>
-    </section>
-    <section class="card">
-      <h2>Premios</h2>
-      <div id="sRewards"></div>
-    </section>
-    <section class="card">
-      <h2>Tema</h2>
-      <div class="themes" id="sThemes"></div>
-    </section>
-    <section class="card">
-      <h2>Check-in</h2>
-      <div class="f">
-        <label for="sCode">Código del baño (opcional)</label>
-        <input id="sCode" inputmode="numeric" autocomplete="off" placeholder="Vacío = sin código">
-        <div class="hint">Cámbialo cada cierto tiempo para no memorizarlo.</div>
-      </div>
-      <div class="f"><label class="chk"><input type="checkbox" id="sVoice"> Leer el mensaje en voz alta</label></div>
-      <div class="f"><label for="sMsgs">Frases (una por línea)</label><textarea id="sMsgs"></textarea></div>
-    </section>
-    <button class="btn" id="sSave">Guardar cambios</button>
-    <section class="card">
-      <h2>Datos</h2>
-      <p class="hint" style="margin:0 0 6px">Con la conexión activa, tus check-ins se guardan también en Notion (página "Disciplina"). El respaldo manual sigue disponible.</p>
-      <button class="btn sec" id="sExport">Copiar respaldo</button>
-      <button class="btn sec" id="sImport">Restaurar respaldo</button>
-      <button class="btn sec" id="sTutorial">Ver tutorial otra vez</button>
-      <button class="btn dng" id="sUndo">Borrar check-in de hoy</button>
-    </section>
+  <section class="card" id="howCard" hidden>
+    <h2>Cómo funciona</h2>
+    <ul class="why">
+      <li>Cada ranura es un área de tu vida. Por ahora hay 4 activas; las demás se desbloquean después.</li>
+      <li>Una vez por semana haces la revisión (unos 10 min). Eso es todo lo que pide la app.</li>
+      <li>La <b>calidad</b> del objeto sube con tu progreso acumulado y nunca baja.</li>
+      <li>La <b>durabilidad</b> refleja tus últimas 4 semanas. Si abandonas un área, se daña; si vuelves, se repara.</li>
+    </ul>
   </section>
 </div>
 
-<button class="fab" id="fab" aria-label="Nueva misión"><span>+</span></button>
+<!-- Revisión semanal -->
+<div class="ov sheet" id="review"><div class="box">
+  <h3>Revisión semanal</h3>
+  <p class="sd" id="rvSub"></p>
+  <div id="rvSeg"></div>
+  <div id="rvBody"></div>
+  <button class="btn" id="rvSave">Guardar semana</button>
+  <button class="btn sec" data-close="review">Cancelar</button>
+</div></div>
 
-<!-- Barra inferior -->
-<nav class="nav"><div class="in">
-  <button data-go="inicio" class="on"><span class="dot" id="nightDot"></span><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
-  <button data-go="agenda"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/></svg>Agenda</button>
-  <button data-go="horario"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horario</button>
-  <button data-go="registro"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="1"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/></svg>Registro</button>
-  <button data-go="logros"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a4 4 0 0 0 4 4M17 6h3v1a4 4 0 0 1-4 4M12 14v4M8 21h8l-1-3H9z"/></svg>Logros</button>
-  <button data-go="ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
-</div></nav>
+<!-- Detalle de ranura -->
+<div class="ov sheet" id="detail"><div class="box">
+  <div class="label" id="dtSlot"></div>
+  <div class="qname" id="dtName"></div>
+  <div class="qsub" id="dtSub"></div>
+  <div id="dtBody"></div>
+  <button class="btn sec" data-close="detail">Cerrar</button>
+</div></div>
 
-<!-- Splash de check-in -->
-<div class="ov splash" id="splash">
+<!-- Ajustes -->
+<div class="ov sheet" id="settings"><div class="box">
+  <h3>Ajustes</h3>
+  <p class="sd">Las metas definen cuánto necesitas para llenar cada ranura en una semana.</p>
+  <label class="f"><span>Nombre</span><input id="sName" maxlength="24"></label>
+  <label class="f"><span>Práctica mental</span><input id="sPractice" maxlength="30" placeholder="journaling, meditación..."></label>
+  <div class="row2">
+    <label class="f"><span>Sesiones / semana</span><input id="sMind" type="number" min="1" max="14" inputmode="numeric"></label>
+    <label class="f"><span>Entrenos / semana</span><input id="sBody" type="number" min="1" max="14" inputmode="numeric"></label>
+  </div>
+  <div class="row2">
+    <label class="f"><span>Tareas Pertel / sem.</span><input id="sWork" type="number" min="1" max="50" inputmode="numeric"></label>
+    <label class="f"><span>Presupuesto S/ / sem.</span><input id="sBudget" type="number" min="0" inputmode="decimal" placeholder="sin definir"></label>
+  </div>
+  <div class="label" style="margin:6px 0 8px">Tema</div>
+  <div class="themes" id="sThemes"></div>
+  <label class="f"><span>Clave de la app (Notion)</span><input id="sKey" type="password" autocomplete="off"></label>
+  <button class="btn" id="sSave">Guardar cambios</button>
+  <button class="btn sec" id="sTest">Probar conexión</button>
+  <button class="btn sec" id="sExport">Copiar respaldo</button>
+  <button class="btn sec" id="sImport">Restaurar respaldo</button>
+  <button class="btn sec" data-close="settings">Cerrar</button>
+</div></div>
+
+<div class="ov splash" id="gain">
   <div class="slab"></div>
   <div class="inner">
-    <div class="rl" id="spLabel">RANGO</div>
-    <div class="rk" id="spRank">S</div>
-    <div class="xp" id="spXp">+100 XP</div>
-    <div class="msg" id="spMsg"></div>
+    <div class="rl">SEMANA GUARDADA</div>
+    <div class="pts" id="gPts">+0</div>
+    <ul id="gList"></ul>
+    <div class="up" id="gUp"></div>
   </div>
-  <div class="tap">TOCA PARA CONTINUAR</div>
+  <div class="tap">TOCA PARA CERRAR</div>
 </div>
-
-<!-- Misión del baño -->
-<div class="ov sheet" id="mission">
-  <div class="box">
-    <h3>Misión del día</h3>
-    <p class="sd">Anda a leer el código que pegaste. Si no te levantas, no lo ves.</p>
-    <div class="f">
-      <input id="mCode" inputmode="numeric" autocomplete="off" placeholder="Código">
-      <div class="err" id="mErr"></div>
-    </div>
-    <button class="btn" id="mOk">Confirmar</button>
-    <button class="btn sec" id="mCancel">Cancelar</button>
-  </div>
-</div>
-
-<!-- Registro manual -->
-<div class="ov sheet" id="manual">
-  <div class="box">
-    <h3 id="manTitle">Registrar día</h3>
-    <p class="sd">Pon la hora real a la que te levantaste. Queda marcado como MANUAL: da la mitad de XP y cuenta para la racha, pero no suma soles.</p>
-    <div class="f"><label for="manTime">Hora en que te levantaste</label><input type="time" id="manTime"></div>
-    <button class="btn" id="manSave">Guardar</button>
-    <button class="btn dng" id="manDel">Borrar registro de este día</button>
-    <button class="btn sec" id="manCancel">Cancelar</button>
-  </div>
-</div>
-
-<!-- Nueva misión -->
-<div class="ov sheet" id="newTask">
-  <div class="box">
-    <h3>Nueva misión</h3>
-    <p class="sd">Se guarda directo en tu Notion.</p>
-    <div class="f"><label for="ntTitle">¿Qué hay que hacer?</label><input id="ntTitle" autocomplete="off" placeholder="Ej. Leer caso de Civil III"></div>
-    <div class="f"><label>¿Dónde?</label><div class="seg" id="ntSrc"><button data-s="u" class="on">U</button><button data-s="pertel">Pertel</button></div></div>
-    <div class="row">
-      <div class="f"><label for="ntDate">Fecha</label><input type="date" id="ntDate"></div>
-      <div class="f"><label for="ntPrio">Prioridad</label><select id="ntPrio"><option value="">—</option><option>Alta</option><option selected>Media</option><option>Baja</option></select></div>
-    </div>
-    <div class="f" id="ntExtraWrap"><label for="ntExtra">Curso</label><select id="ntExtra"></select></div>
-    <div class="err" id="ntErr"></div>
-    <button class="btn" id="ntSave">Guardar misión</button>
-    <button class="btn sec" id="ntCancel">Cancelar</button>
-  </div>
-</div>
-
-<!-- Onboarding -->
-<div class="ov onb" id="onb"><div class="in">
-  <div class="steps" id="obSteps"></div>
-  <div class="body" id="obBody"></div>
-  <div class="err" id="obErr"></div>
-  <div class="acts"><button class="btn sec" id="obBack">Atrás</button><button class="btn" id="obNext">Empezar</button></div>
-</div></div>
 
 <div class="toast" id="toast"></div>
 
 <script>
 (function(){
 'use strict';
-const KEY = 'disciplina_v1';
-const DOW = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-const DOW1 = ['D','L','M','M','J','V','S'];
-const MON = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
-const MONL = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const KEY = 'personaje_v1';
+const OLD_KEY = 'disciplina_v1';
+const MON = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const THEMES = [
   {id:'rojo',     nm:'Rojo',     bg:'#0e0e10', acc:'#e0253c', hi:'#e8c35a'},
   {id:'amarillo', nm:'Amarillo', bg:'#111009', acc:'#ffc61a', hi:'#ff7b1c'},
   {id:'azul',     nm:'Azul',     bg:'#070b16', acc:'#1e8fff', hi:'#7fe6ff'}
 ];
-const RANKS = {
-  S:{xp:100,label:'Impecable'},
-  A:{xp:70,label:'Cumplido'},
-  B:{xp:40,label:'Tarde'},
-  C:{xp:20,label:'Muy tarde'},
-  D:{xp:10,label:'Algo es algo'}
+// Calidad: sube con los puntos acumulados de la ranura y nunca baja.
+const TIERS = [
+  {min:0,    nm:'Pobre',      c:'#9d9d9d'},
+  {min:100,  nm:'Común',      c:'#ffffff'},
+  {min:400,  nm:'Poco común', c:'#1eff00'},
+  {min:1000, nm:'Raro',       c:'#2f8fff'},
+  {min:2000, nm:'Épico',      c:'#b35cff'},
+  {min:3500, nm:'Legendario', c:'#ff8000'}
+];
+const RATE_TXT = ['Muy mal','Mal','Normal','Bien','Excelente'];
+const ICON = {
+  head:'<path d="M4 16a8 8 0 0 1 16 0v3H4z"/><path d="M12 8v11M8 19v-3h8v3"/>',
+  back:'<path d="M8 3h8l1 4 3 14H4L7 7z"/><path d="M12 3v18"/>',
+  chest:'<path d="M7 3l5 3 5-3 4 4-3 3v11H6V10L3 7z"/><path d="M12 6v15"/>',
+  waist:'<path d="M2 10h20v4H2z"/><rect x="9" y="8" width="6" height="8"/><path d="M12 12h3"/>',
+  feet:'<path d="M8 3h6v10l6 3v4H8z"/><path d="M8 16h12"/>',
+  ring1:'<circle cx="12" cy="15" r="6"/><path d="M9 6l3-3 3 3-3 3z"/>',
+  ring2:'<circle cx="12" cy="15" r="6"/><path d="M9 6l3-3 3 3-3 3z"/>',
+  trinket:'<path d="M12 3l6 6-6 12-6-12z"/><path d="M6 9h12"/>',
+  main:'<path d="M19 3l2 2-11 11-2-2z"/><path d="M5 14l5 5M7 17l-3 3"/>',
+  off:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M12 7v10M8 11h8"/>'
 };
-const XP_PER_LEVEL = 300;
-const OPEN_BEFORE = 60; // el check-in se abre 60 min antes de la hora meta
-// Lunes, martes y jueves la meta es 06:00; el resto de días usa la meta base (Ajustes).
-const WAKE_LATE = {days:[1,2,4], time:'06:00'};
-const wakeFor = d => WAKE_LATE.days.includes(d.getDay()) ? WAKE_LATE.time : state.settings.wake;
-function tooEarly(now){ return now.getHours()*60+now.getMinutes() < toMin(wakeFor(now)) - OPEN_BEFORE; }
-const NIGHT_ITEMS = ['Celular cargado','Alarmas puestas','Celular lejos de la cama','Nada de videos en la cama'];
-const REWARD_SLOTS = [
-  {id:'streak6',  n:'Racha de 6 días',   test:(i,l)=>i.best>=6},
-  {id:'level5',   n:'Nivel 5',           test:(i,l)=>l>=5},
-  {id:'streak21', n:'Racha de 21 días',  test:(i,l)=>i.best>=21},
-  {id:'platino',  n:'Platino',           test:(i,l,a)=>a}
+const LOCK = '<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const svg = id => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">'+ICON[id]+'</svg>';
+
+// Las 10 ranuras. Solo las que tienen "on" están activas en esta versión.
+const SLOTS = [
+  {id:'head',    slot:'Cabeza',    area:'Mente',       stat:'Espíritu',  side:'L', on:true},
+  {id:'back',    slot:'Capa',      area:'Estilo',      stat:'Presencia', side:'L'},
+  {id:'chest',   slot:'Pecho',     area:'Cuerpo',      stat:'Aguante',   side:'L', on:true},
+  {id:'waist',   slot:'Cinturón',  area:'Finanzas',    stat:'Oro',       side:'L', on:true},
+  {id:'feet',    slot:'Botas',     area:'Disciplina',  stat:'Agilidad',  side:'R'},
+  {id:'ring1',   slot:'Anillo',    area:'Familia',     stat:'Vínculo',   side:'R'},
+  {id:'ring2',   slot:'Anillo',    area:'Amigos',      stat:'Carisma',   side:'R'},
+  {id:'trinket', slot:'Abalorio',  area:'Misión',      stat:'Foco',      side:'R'},
+  {id:'main',    slot:'Mano der.', area:'Universidad', stat:'Intelecto', side:'B'},
+  {id:'off',     slot:'Mano izq.', area:'Trabajo',     stat:'Fuerza',    side:'B', on:true}
 ];
-const DEFAULT_MSGS = [
-  'Ya estás de pie. Eso ya es ganarle a ayer.',
-  'Primera decisión del día: ganada.',
-  'La cama no se va a ir a ningún lado. Tú sí.',
-  'No es motivación, es decisión. Y ya decidiste.',
-  'Levantarse es el jefe más difícil del día. Ya lo pasaste.',
-  'Agua, luz y movimiento. En ese orden.',
-  'Tu yo de dentro de un año te está aplaudiendo.',
-  'Disciplina es elegir lo que quieres más sobre lo que quieres ahora.',
-  'Hoy empieza con una victoria.',
-  'Nadie te obligó. Lo elegiste tú.'
-];
+const ACTIVE = SLOTS.filter(s=>s.on).map(s=>s.id);
+const NAMES = {
+  head:['Capucha raída','Capucha de lino','Diadema del sereno','Yelmo de la mente clara','Corona del sabio tranquilo','Corona del Ojo Quieto'],
+  chest:['Camisa gastada','Jubón acolchado','Coraza de cuero curtido','Peto de acero templado','Coraza del incansable','Égida del cuerpo forjado'],
+  waist:['Cordel deshilachado','Cinto de cuero','Cinturón del mercader','Faja del tesorero','Cinto de la bóveda','Cinturón del rey sin deudas'],
+  off:['Tablilla rota','Escudo de madera','Broquel reforzado','Escudo del oficio','Bastión del artesano','Baluarte del maestro']
+};
 
 const $ = id => document.getElementById(id);
+let tt; // timer del toast (arriba: save() puede llamar a toast() al cargar)
 const pad = n => String(n).padStart(2,'0');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const keyOf = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fromKey = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y,m-1,d); };
-const toMin = hm => { const [h,m] = hm.split(':').map(Number); return h*60+m; };
-const fmtMin = m => { m = ((m%1440)+1440)%1440; return pad(Math.floor(m/60))+':'+pad(m%60); };
-const isActive = d => d.getDay() !== 0; // domingo libre
-const lines = t => t.split('\n').map(x=>x.trim()).filter(Boolean);
-const soles = n => 'S/ '+(Math.round(n*10)/10).toString().replace(/\.0$/,'');
-const monthKey = k => k.slice(0,7);
+const addDays = (k,n) => { const d = fromKey(k); d.setDate(d.getDate()+n); return keyOf(d); };
+const weekKey = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate()-((x.getDay()+6)%7)); return keyOf(x); }; // lunes
+const dayLbl = k => { const d = fromKey(k); return d.getDate()+' '+MON[d.getMonth()]; };
+const rangeLbl = k => dayLbl(k)+' – '+dayLbl(addDays(k,6));
 
+// ---- Estado ----
 function defaults(){
   return {
-    settings:{ name:'', age:null, goals:[], wake:'05:00', bed:'22:00', code:'', voice:true, theme:'rojo', messages:DEFAULT_MSGS.slice(), onboarded:false,
-      apiKey:'', fund:{perS:4, perA:1, cap:104}, rewards:{streak6:'',level5:'',streak21:'',platino:''}, hzPlan:'vigente' },
-    checkins:{}, night:{}, taskXp:{}, attend:{}, spent:[], rewardsClaimed:{}, cache:{tasks:[], meta:{}, events:{}, syncedAt:null}
+    settings:{ name:'', theme:'rojo', apiKey:'', practice:'journaling', mindTarget:3, bodyTarget:3, workTarget:5, budget:0 },
+    start: weekKey(new Date()),
+    weeks:{} // 'YYYY-MM-DD' (lunes) -> {head:{n,r}, chest:{n,r}, waist:{n,r}, off:{n,r}, at}
   };
 }
 function merge(s){
-  const d = defaults();
-  const out = Object.assign(d, s);
+  const out = Object.assign(defaults(), s);
   out.settings = Object.assign(defaults().settings, s.settings||{});
-  out.settings.fund = Object.assign(defaults().settings.fund, (s.settings||{}).fund||{});
-  out.settings.rewards = Object.assign(defaults().settings.rewards, (s.settings||{}).rewards||{});
-  out.cache = Object.assign(defaults().cache, s.cache||{});
-  ['night','taskXp','rewardsClaimed','attend'].forEach(k=>{ if(!out[k] || typeof out[k]!=='object') out[k]={}; });
-  if(!Array.isArray(out.spent)) out.spent = [];
+  if(!out.weeks || typeof out.weeks !== 'object') out.weeks = {};
   return out;
 }
 function load(){
-  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.settings && s.checkins) return merge(s); }catch(e){}
-  return defaults();
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.settings && s.weeks) return merge(s); }catch(e){}
+  const d = defaults();
+  // Primera vez: hereda nombre, tema y clave de la app anterior (sus datos quedan intactos en OLD_KEY).
+  try{ const o = JSON.parse(localStorage.getItem(OLD_KEY)); if(o && o.settings){ ['name','theme','apiKey'].forEach(k=>{ if(o.settings[k]) d.settings[k] = o.settings[k]; }); } }catch(e){}
+  return d;
 }
 let state = load();
-// Migración única: la meta pasó de 05:45 a 05:00 (acordado el 30/09/2026).
-if(!state.settings.mig_wake500){
-  if(state.settings.wake === '05:45') state.settings.wake = '05:00';
-  state.settings.mig_wake500 = true;
-  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
-}
+const S = () => state.settings;
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ toast('No se pudo guardar'); } }
+save();
 
-// ---- API ----
-let conn = {checked:false, keyOk:false, notion:false, calendar:false, appKey:false, error:null};
-async function api(path, opts={}){
-  const r = await fetch(path, {
-    method: opts.method||'GET',
-    headers: {'x-app-key': encodeURIComponent((state.settings.apiKey||'').trim()), 'Content-Type':'application/json'},
-    body: opts.body ? JSON.stringify(opts.body) : undefined,
-    cache: 'no-store'
-  });
+// ---- Puntaje ----
+function target(id){ return Math.max(1, Number({head:S().mindTarget, chest:S().bodyTarget, off:S().workTarget}[id])||1); }
+// 0..1: qué tanto cumpliste la meta medible de la semana.
+function metricPct(id, e){
+  if(id === 'waist'){
+    if(e.n == null || e.n === '') return 0;
+    const b = Number(S().budget)||0;
+    if(!b) return .5; // sin presupuesto: medio crédito solo por anotar el gasto
+    return e.n <= b ? 1 : Math.max(0, 1 - (e.n-b)/b);
+  }
+  return Math.min(1, (Number(e.n)||0) / target(id));
+}
+// Puntaje semanal 0..100: 70% la meta medible + 30% cómo te calificas.
+function weekScore(id, e){ return e ? Math.round(70*metricPct(id,e) + 30*((e.r||0)/5)) : 0; }
+const scoreOf = (id, k) => weekScore(id, (state.weeks[k]||{})[id]);
+function firstWeek(){ return Object.keys(state.weeks).concat(state.start).sort()[0]; }
+function totalOf(id){ return Object.keys(state.weeks).reduce((a,k)=>a+scoreOf(id,k),0); }
+function tierOf(total){ let t = 0; TIERS.forEach((x,i)=>{ if(total >= x.min) t = i; }); return t; }
+const ilvl = total => 1 + Math.floor(total/20);
+// Durabilidad: promedio de las últimas 4 semanas (sin contar la actual hasta que la revises).
+function durability(id){
+  const cur = weekKey(new Date());
+  let k = state.weeks[cur] ? cur : addDays(cur,-7);
+  const first = firstWeek(), xs = [];
+  for(let i=0; i<4 && k >= first; i++, k = addDays(k,-7)) xs.push(scoreOf(id,k));
+  return xs.length ? Math.round(xs.reduce((a,b)=>a+b,0)/xs.length) : 100; // equipo nuevo = intacto
+}
+const durCls = d => d < 25 ? 'brk' : d < 50 ? 'dmg' : '';
+const durTxt = d => d < 25 ? 'Roto' : d < 50 ? 'Dañado' : 'Bien';
+function itemOf(id){
+  const total = totalOf(id), t = tierOf(total);
+  return {total, t, tier:TIERS[t], name:NAMES[id][t], ilvl:ilvl(total), dur:durability(id)};
+}
+const LV_PTS = 150;
+function allPts(){ return ACTIVE.reduce((a,id)=>a+totalOf(id),0); }
+
+// ---- API (Notion, opcional) ----
+async function api(path){
+  const r = await fetch(path, { headers:{'x-app-key': encodeURIComponent((S().apiKey||'').trim())}, cache:'no-store' });
   let data = {}; try{ data = await r.json(); }catch(e){}
-  if(!r.ok){ const e = new Error(data.error || ('Error '+r.status)); e.status = r.status; e.hint = data.hint; throw e; }
+  if(!r.ok) throw new Error(data.error || ('Error '+r.status));
   return data;
 }
-const online = () => conn.keyOk;
-async function checkConn(){
-  if(location.protocol === 'file:'){ conn = {checked:true,keyOk:false,error:'Sin servidor'}; return conn; }
-  try{
-    const s = await api('/api/status');
-    conn = Object.assign({checked:true, error:null}, s);
-  }catch(e){ conn = {checked:true, keyOk:false, error:e.message}; }
-  return conn;
-}
-
-// Check-ins <-> Notion
-async function pushCheckin(k){
-  if(!online() || !conn.notion) return;
-  const r = state.checkins[k];
-  try{
-    if(r) await api('/api/checkins', {method:'POST', body:{date:k, time:r.time, target:r.target, rank:r.rank, xp:r.xp, money:r.money||0, manual:!!r.manual}});
-    else await api('/api/checkins?date='+k, {method:'DELETE'});
-    delete (state.pendingPush||{})[k];
-  }catch(e){ state.pendingPush = state.pendingPush||{}; state.pendingPush[k]=1; }
-  save();
-}
-async function syncCheckins(){
-  if(!online() || !conn.notion) return;
-  try{
-    const {checkins} = await api('/api/checkins');
-    const remote = {};
-    checkins.forEach(c=>{ remote[c.date] = c; });
-    let restored = 0;
-    Object.entries(remote).forEach(([k,c])=>{
-      if(!state.checkins[k] && c.rank){
-        state.checkins[k] = {time:c.time, rank:c.rank, xp:c.xp, money:c.money, target:c.target||wakeFor(fromKey(k)), manual:c.manual, ts:null};
-        restored++;
-      }
-    });
-    const toPush = Object.keys(state.checkins).filter(k=>!remote[k]).concat(Object.keys(state.pendingPush||{}));
-    save();
-    for(const k of [...new Set(toPush)]) await pushCheckin(k);
-    if(restored) toast('Recuperé '+restored+' check-in'+(restored>1?'s':'')+' desde Notion');
-    state.cache.ckError = null; state.cache.ckOkAt = new Date().toISOString(); save();
-    render(); renderConn();
-  }catch(e){ state.cache.ckError = e.hint || e.message; save(); renderConn(); }
-}
-
-// Tareas y eventos
-let tasksLoading = false, eventsLoading = {};
-async function loadTasks(){
-  if(!online() || !conn.notion || tasksLoading) return;
-  tasksLoading = true;
-  try{
-    const d = await api('/api/tasks');
-    state.cache.tasks = d.tasks; state.cache.meta = d.meta; state.cache.sources = d.sources;
-    state.cache.syncedAt = new Date().toISOString(); state.cache.error = null; save();
-  }catch(e){ state.cache.error = e.message; save(); }
-  tasksLoading = false; render();
-}
-async function loadEvents(k){
-  if(!online() || !conn.calendar || eventsLoading[k]) return;
-  eventsLoading[k] = true;
-  try{
-    const d = await api('/api/calendar?date='+k);
-    state.cache.events[k] = {at:Date.now(), list:d.events}; state.cache.calError = null;
-    const ks = Object.keys(state.cache.events).sort(); while(ks.length>10) delete state.cache.events[ks.shift()];
-    save();
-  }catch(e){ state.cache.calError = e.message; save(); }
-  eventsLoading[k] = false; render();
+const canApi = () => location.protocol !== 'file:' && !!(S().apiKey||'').trim();
+// shortcut: usa last_edited_time como fecha de "hecha"; si editas una tarea hecha después, se mueve de semana.
+async function pertelDone(k){
+  const d = await api('/api/tasks?days=16');
+  const from = fromKey(k), to = fromKey(addDays(k,7));
+  return d.tasks.filter(t => t.source==='pertel' && t.done && t.edited && new Date(t.edited) >= from && new Date(t.edited) < to).length;
 }
 
 // ---- Tema ----
@@ -886,828 +448,196 @@ function applyTheme(id){
   document.documentElement.setAttribute('data-theme', t.id);
   $('metaTheme').setAttribute('content', t.bg);
 }
-function themePicker(el, current, onPick){
-  el.innerHTML = THEMES.map(t=>
-    '<button class="th'+(t.id===current?' sel':'')+'" data-t="'+t.id+'" style="background:'+t.bg+'">'+
-    '<div class="sw" style="background:'+t.acc+'"><i style="background:'+t.hi+'"></i></div>'+
-    '<div class="nm" style="color:#fff">'+t.nm+'</div><div class="ck" style="color:#fff">✓</div></button>').join('');
-  el.querySelectorAll('.th').forEach(b=>b.onclick=()=>{
-    el.querySelectorAll('.th').forEach(x=>x.classList.remove('sel')); b.classList.add('sel');
-    applyTheme(b.dataset.t); onPick(b.dataset.t);
-  });
-}
-
-// ---- Lógica ----
-function rankFor(checkMin, targetMin){
-  const d = checkMin - targetMin;
-  if(d <= 5) return 'S';
-  if(d <= 15) return 'A';
-  if(d <= 30) return 'B';
-  if(d <= 60) return 'C';
-  return 'D';
-}
-const ok = r => !!r && (r.rank === 'S' || r.rank === 'A');
-function checkinXp(){ return Object.values(state.checkins).reduce((a,r)=>a+(r.xp||0),0); }
-function tasksXp(){ return Object.values(state.taskXp).reduce((a,t)=>a+(t.xp||0),0); }
-function totalXp(){ return checkinXp() + tasksXp(); }
-
-// Fondo
-function fundEarned(month){
-  return Object.entries(state.checkins).filter(([k])=>!month || monthKey(k)===month).reduce((a,[,r])=>a+(r.money||0),0);
-}
-function fundSpent(){ return state.spent.reduce((a,s)=>a+(s.amount||0),0); }
-function moneyFor(rank, k){
-  const f = state.settings.fund;
-  const rate = rank==='S' ? f.perS : rank==='A' ? f.perA : 0;
-  const room = Math.max(0, f.cap - fundEarned(monthKey(k)));
-  return Math.max(0, Math.min(rate, room));
-}
-function fundEditable(){ return new Date().getDate() <= 3 || !state.settings.fundLockedAt; }
-
-// Racha con regla "nunca dos seguidas": un fallo no la rompe, dos seguidos sí.
-function streakInfo(){
-  const keys = Object.keys(state.checkins).sort();
-  const res = {current:0,best:0,shield:false,comebacks:0};
-  if(!keys.length) return res;
-  const today = new Date(); today.setHours(0,0,0,0);
-  const todayKey = keyOf(today);
-  let d = fromKey(keys[0]), cur = 0, prevMiss = false;
-  while(d <= today){
-    const k = keyOf(d), rec = state.checkins[k];
-    const pending = (k === todayKey && !rec);
-    if(isActive(d) && !pending){
-      if(ok(rec)){ if(prevMiss && cur>0) res.comebacks++; cur++; prevMiss = false; res.best = Math.max(res.best,cur); }
-      else if(prevMiss){ cur = 0; }
-      else { prevMiss = true; }
-    }
-    d.setDate(d.getDate()+1);
-  }
-  res.current = cur; res.shield = prevMiss && cur>0;
-  return res;
-}
-function lastDays(n){
-  const out = []; const d = new Date(); d.setHours(0,0,0,0);
-  for(let i=0;i<n;i++){ out.push(new Date(d)); d.setDate(d.getDate()-1); }
-  return out;
-}
-function perfectWeek(){
-  const days = lastDays(7).filter(isActive);
-  return days.every(d=>ok(state.checkins[keyOf(d)]));
-}
-function achievements(info, level){
-  const recs = Object.values(state.checkins);
-  const sCount = recs.filter(r=>r.rank==='S').length;
-  const early = recs.filter(r=>!r.manual && r.target && toMin(r.time) <= toMin(r.target)-5).length;
-  const tasksDone = Object.keys(state.taskXp).length;
-  const list = [
-    {ic:'I',   n:'Primer paso',       h:'Tu primer check-in',                    on:recs.length>=1},
-    {ic:'3',   n:'Tres al hilo',      h:'Racha de 3 días',                        on:info.best>=3},
-    {ic:'6',   n:'Semana de hierro',  h:'Racha de 6 días (una semana)',           on:info.best>=6},
-    {ic:'12',  n:'Quincena',          h:'Racha de 12 días',                       on:info.best>=12},
-    {ic:'21',  n:'Hábito forjado',    h:'Racha de 21 días',                       on:info.best>=21},
-    {ic:'26',  n:'Mes sin fallar',    h:'Racha de 26 días',                       on:info.best>=26},
-    {ic:'7/7', n:'Semana perfecta',   h:'Todos los días de la semana cumplidos',  on:perfectWeek() && recs.length>=6},
-    {ic:'S×5', n:'Cinco impecables',  h:'5 rangos S',                             on:sCount>=5},
-    {ic:'S20', n:'Veinte impecables', h:'20 rangos S',                            on:sCount>=20},
-    {ic:'-5',  n:'Antes de la alarma',h:'3 check-ins 5 min antes de tu hora',     on:early>=3},
-    {ic:'↺',   n:'Remontada',         h:'Fallar un día y volver al siguiente',    on:info.comebacks>=1},
-    {ic:'M10', n:'Diez misiones',     h:'Completa 10 tareas de tu agenda',        on:tasksDone>=10},
-    {ic:'LV5', n:'Nivel 5',           h:'Llegar a nivel 5',                       on:level>=5},
-    {ic:'L10', n:'Nivel 10',          h:'Llegar a nivel 10',                      on:level>=10}
-  ];
-  // Un logro ganado no se pierde aunque después cambie la condición (ej. "Semana perfecta").
-  const store = state.achUnlocked || (state.achUnlocked = {});
-  const fresh = [];
-  const mark = a => { if(a.on && !store[a.n]){ store[a.n] = keyOf(new Date()); fresh.push(a.n); } a.on = a.on || !!store[a.n]; };
-  list.forEach(mark);
-  const got = list.filter(a=>a.on).length;
-  const plat = {ic:'PT', n:'Platino', h:'Desbloquea todos los demás', on:got===list.length, platino:true};
-  mark(plat); list.push(plat);
-  if(fresh.length){ save(); if(state.achSeeded) setTimeout(()=>toast('Logro desbloqueado: '+fresh.join(', ')), 400); }
-  if(!state.achSeeded){ state.achSeeded = true; save(); }
-  return list;
-}
-function sleepAdvice(age){
-  if(!age) return null;
-  if(age < 18) return [8,10];
-  if(age < 65) return [7,9];
-  return [7,8];
-}
-
-// Tareas: XP según puntualidad
-function taskReward(t){
-  const today = keyOf(new Date());
-  let xp = !t.due ? 20 : (t.due.slice(0,10) >= today ? 30 : 15);
-  if(t.priority === 'Alta') xp += 10;
-  return xp;
-}
-function taskGroups(dayKey){
-  const today = keyOf(new Date());
-  const all = (state.cache.tasks||[]);
-  const pend = all.filter(t=>!t.done || state.taskXp[t.id]);
-  const lim = new Date(fromKey(dayKey)); lim.setDate(lim.getDate()+7); const limK = keyOf(lim);
-  const byDue = (a,b)=>((a.due||'9999')+(a.priority==='Alta'?'0':'1')).localeCompare((b.due||'9999')+(b.priority==='Alta'?'0':'1'));
-  const recentlyDone = t => t.done && state.taskXp[t.id] && state.taskXp[t.id].date === today;
-  const isOpen = t => !t.done || recentlyDone(t);
-  const g = {late:[], day:[], next:[], none:[]};
-  pend.filter(isOpen).forEach(t=>{
-    const d = t.due ? t.due.slice(0,10) : null;
-    if(!d) g.none.push(t);
-    else if(d < dayKey && dayKey === today && !t.done) g.late.push(t);
-    else if(d === dayKey) g.day.push(t);
-    else if(d > dayKey && d <= limK) g.next.push(t);
-    else if(d < dayKey && t.done && dayKey===today) g.day.push(t);
-  });
-  Object.values(g).forEach(a=>a.sort(byDue));
-  return g;
-}
-
-
-// ---- Organización de eventos ----
-const NAME_RULES = [
-  [/^DER\.?\s*CIV(IL)?\.?\s*III\b/i, 'Derecho Civil III'],
-  [/^DER\.?\s*PROC\.?\s*CIV(IL)?\.?\s*I\b/i, 'Derecho Procesal Civil I'],
-  [/^DER\.?\s*PEN(AL)?\.?\s*II\b/i, 'Derecho Penal II'],
-  [/^LOG\.?\s*ARGU\.?\s*JUR\.?/i, 'Lógica y Argumentación Jurídica'],
-  [/^FILOSOF\.?\s*DER\.?/i, 'Filosofía del Derecho'],
-  [/\bC3\b/, 'Reunión C3'],
-  [/^Oficina\s*-\s*Pertel/i, 'Oficina Pertel'],
-  [/^Snack\b.*ma[ñn]ana/i, 'Snack mañana'],
-  [/^Snack\b.*tarde/i, 'Snack tarde'],
-  [/^Despertar\b.*/i, 'Despertar']
-];
-const ROUTINE_RE = /^(despertar|desayuno|almuerzo|cena|snack|lonche|merienda|dormir|alistarse|ducha)/i;
-function cleanEvent(e){
-  let t = String(e.title||'').trim(), loc = String(e.location||'').trim();
-  const exam = /^📝/.test(t);
-  t = t.replace(/^📝\s*/,'').replace(/^📚\s*/,'');
-  // quita "(N-305)" del final: el aula va como etiqueta
-  const m = t.match(/\s*\(([A-Z0-9]{1,3}-?\d{2,4})\)\s*$/i);
-  if(m){ if(!loc) loc = m[1]; t = t.slice(0, m.index).trim(); }
-  for(const [re, name] of NAME_RULES){ if(re.test(t)){ t = name; break; } }
-  let kind = 'otro';
-  if(exam) kind = 'eval';
-  else if(e.allDay) kind = 'info';
-  else if(ROUTINE_RE.test(t)) kind = 'rutina';
-  else if(/pertel|oficina|reuni[oó]n/i.test(t)) kind = 'trabajo';
-  else if(loc || NAME_RULES.slice(0,5).some(([,n])=>n===t)) kind = 'clase';
-  return Object.assign({}, e, {title:t, location:loc, kind, s:e.allDay?0:toMin(e.start), e2:e.allDay?1440:toMin(e.end)});
-}
-function organizeDay(list){
-  const all = (list||[]).map(cleanEvent);
-  const info = all.filter(e=>e.kind==='info');
-  const routine = all.filter(e=>e.kind==='rutina').sort((a,b)=>a.s-b.s);
-  const main = all.filter(e=>e.kind!=='info' && e.kind!=='rutina').sort((a,b)=>a.s-b.s || (b.e2-b.s)-(a.e2-a.s) || (a.kind==='eval')-(b.kind==='eval'));
-  // anida los que caen dentro de otro compromiso (ej. un examen dentro de su clase)
-  const top = [], placed = [];
-  main.forEach(e=>{
-    // se anida dentro del compromiso más corto que lo contiene (una evaluación queda dentro de su clase)
-    const parent = placed.filter(p=>p.kind!=='eval' && p.s<=e.s && p.e2>=e.e2 && ((p.e2-p.s) > (e.e2-e.s) || e.kind==='eval'))
-      .sort((a,b)=>(a.e2-a.s)-(b.e2-b.s))[0];
-    e.kids = [];
-    if(parent){ parent.kids.push(e); if(e.kind==='eval') parent.hasEval = true; }
-    else top.push(e);
-    placed.push(e);
-  });
-  const flat = main.slice().sort((a,b)=>a.s-b.s);
-  return {info, routine, main: top, flat};
-}
-const KIND_LABEL = {clase:'Clase', trabajo:'Trabajo', eval:'Evaluación', otro:''};
 
 // ---- Render ----
-let agDay = keyOf(new Date());
+function slotBtn(s){
+  if(!s.on) return '<button class="slot lock" data-s="'+s.id+'" aria-label="'+s.slot+': '+s.area+' (bloqueada)">'+svg(s.id)+LOCK+'</button>';
+  const it = itemOf(s.id);
+  return '<button class="slot '+durCls(it.dur)+'" data-s="'+s.id+'" style="--q:'+it.tier.c+'" aria-label="'+s.slot+': '+esc(it.name)+'">'+
+    svg(s.id)+'<i class="dur"><b style="width:'+it.dur+'%"></b></i></button>';
+}
 function render(){
-  const s = state.settings, now = new Date();
-  const todayKey = keyOf(now), rec = state.checkins[todayKey];
-  const h = now.getHours();
-  const xp = totalXp(), level = Math.floor(xp/XP_PER_LEVEL)+1;
-  const info = streakInfo();
-  const achs = achievements(info, level);
-  const got = achs.filter(a=>a.on).length;
-  if(state.lastLevel && level > state.lastLevel) setTimeout(()=>toast('¡Subiste a nivel '+level+'!'), 900);
-  if(state.lastLevel !== level){ state.lastLevel = level; save(); }
+  const now = new Date(), cur = weekKey(now), prev = addDays(cur,-7);
+  $('name').textContent = S().name || 'Aventurero';
+  $('wkRange').textContent = 'Semana '+rangeLbl(cur);
+  const pts = allPts(), lv = 1 + Math.floor(pts/LV_PTS);
+  $('lvTag').textContent = 'NV '+lv;
+  $('figLvl').textContent = 'NIVEL '+lv;
+  $('lvBar').style.width = Math.round(100*(pts % LV_PTS)/LV_PTS)+'%';
+  $('lvTxt').textContent = (LV_PTS - pts % LV_PTS)+' pts para NV '+(lv+1);
 
-  // Inicio
-  $('hello').textContent = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
-  $('name').textContent = s.name || 'Tú';
-  $('dNum').textContent = pad(now.getDate());
-  $('dMon').textContent = MON[now.getMonth()];
-  $('dDow').textContent = DOW[now.getDay()].toUpperCase();
-  $('tgt').textContent = wakeFor(now);
-  $('tgtNote').textContent = isActive(now) ? 'primera decisión del día' : 'domingo libre · no cuenta para la racha';
-  $('lvTag').textContent = 'NV '+level+' · '+xp+' XP';
-  $('stLevel').textContent = level;
-  $('xpBar').style.width = ((xp%XP_PER_LEVEL)/XP_PER_LEVEL*100)+'%';
-  $('stStreak').innerHTML = info.current+'<small>'+(info.current===1?'día':'días')+'</small>';
-  $('stAch').innerHTML = got+'<small>/'+achs.length+'</small>';
-  $('achBar').style.width = (got/achs.length*100)+'%';
-  const mEarn = fundEarned(monthKey(todayKey));
-  $('stFund').textContent = soles(fundEarned() - fundSpent());
-  $('stFundCap').textContent = soles(mEarn)+' de '+soles(s.fund.cap)+' este mes';
-  $('warn').hidden = !info.shield;
-
-  const hb = $('heroBody');
-  if(rec){
-    hb.innerHTML = '<div class="done"><div class="badge '+rec.rank+'"><span>'+rec.rank+'</span></div>'+
-      '<div><div class="t">'+rec.time+'</div><div class="d">'+RANKS[rec.rank].label+(rec.manual?' · manual':'')+'</div><div class="xp">+'+rec.xp+' XP'+(rec.money?' · +'+soles(rec.money):'')+'</div></div></div>';
-  }else if(tooEarly(now)){
-    hb.innerHTML = '<div class="done"><div class="badge"><span>Z</span></div><div><div class="t">Aún es de noche</div>'+
-      '<div class="d">El check-in se abre a las '+fmtMin(toMin(wakeFor(now))-OPEN_BEFORE)+'. Si no puedes dormir: luz baja, nada de pantallas, y vuelve a la cama.</div></div></div>';
-  }else{
-    hb.innerHTML = '<button class="cta" id="cta"><span>ME LEVANTÉ</span></button>';
-    $('cta').onclick = startCheckin;
-  }
-
-  renderTodayCard(todayKey, now);
-
-  // Semana (lunes a domingo actual)
-  const monday = new Date(now); monday.setHours(0,0,0,0); monday.setDate(monday.getDate() - ((monday.getDay()+6)%7));
-  let wk = '';
-  for(let i=0;i<7;i++){
-    const d = new Date(monday); d.setDate(monday.getDate()+i);
-    const k = keyOf(d), r = state.checkins[k], isT = k===todayKey, fut = d > now;
-    let cls='', txt='·';
-    if(r){ cls=r.rank; txt=r.rank; }
-    else if(!isActive(d)) txt='–';
-    else if(!fut && !isT) txt='✕';
-    wk += '<div class="wd'+(isT?' today':'')+'"><div class="l">'+DOW1[d.getDay()]+'</div><div class="mini '+cls+'">'+txt+'</div></div>';
-  }
-  $('week').innerHTML = wk;
-
-  $('why').innerHTML = (s.goals && s.goals.length)
-    ? s.goals.slice(0,4).map(g=>'<li>'+esc(g)+'</li>').join('')
-    : '<li class="empty" style="font-weight:500">Aún no tienes objetivos. Agrégalos en Ajustes: son lo que vas a leer cuando quieras volver a la cama.</li>';
-
-  // La pestaña Noche habla del próximo despertar: hoy si aún no llega la hora, si no mañana.
-  const nextUp = new Date(now); if(h*60+now.getMinutes() >= toMin(wakeFor(now))) nextUp.setDate(nextUp.getDate()+1);
-  const wakeHM = wakeFor(nextUp), wake = toMin(wakeHM), bed = toMin(s.bed);
-  $('tnLine').textContent = 'Celular fuera '+fmtMin(bed-30)+' · Cama '+s.bed;
-
-  // Noche
-  $('nPhone').textContent = fmtMin(bed-30);
-  $('nBed').textContent = s.bed;
-  $('nWake').textContent = wakeHM;
-  const sleep = ((wake-bed)+1440)%1440;
-  const adv = sleepAdvice(s.age);
-  let note = 'Tu horario te da <b>'+Math.floor(sleep/60)+' h '+pad(sleep%60)+' min</b> de sueño.';
-  if(adv){
-    note += ' Para '+esc(s.age)+' años se recomiendan <b>'+adv[0]+'–'+adv[1]+' h</b>.';
-    note += sleep < adv[0]*60 ? ' Te estás quedando corto: acuéstate antes.' : ' Estás dentro del rango.';
-  }
-  $('nSleep').innerHTML = note;
-  const nk = nightKey();
-  const nstate = state.night[nk] || [];
-  $('checks').innerHTML = NIGHT_ITEMS.map((t,i)=>
-    '<li><label><input type="checkbox" data-i="'+i+'"'+(nstate[i]?' checked':'')+'><span>'+t+'</span></label></li>').join('');
-  $('checks').querySelectorAll('input').forEach(c=>c.onchange=()=>{
-    const arr = state.night[nk] || []; arr[+c.dataset.i] = c.checked; state.night[nk] = arr;
-    pruneNight(); save(); renderNightCount();
-  });
-  renderNightCount();
-
-  // Registro
-  const allRecs = Object.entries(state.checkins);
-  const activeRecs = allRecs.filter(([k])=>isActive(fromKey(k)));
-  $('rBest').innerHTML = info.best+'<small>días</small>';
-  $('rTotal').textContent = allRecs.length;
-  $('rPct').innerHTML = (activeRecs.length ? Math.round(activeRecs.filter(([,r])=>ok(r)).length/activeRecs.length*100) : 0)+'<small>%</small>';
-  $('hist').innerHTML = lastDays(14).map(d=>{
-    const k = keyOf(d), r = state.checkins[k];
-    const label = (k===todayKey?'hoy':DOW[d.getDay()].slice(0,3)+' '+d.getDate());
-    const tag = r && r.manual ? '<span class="tag">MANUAL</span>' : (r && r.money ? '<span class="tag" style="color:var(--hi);border-color:var(--hi)">+'+soles(r.money)+'</span>' : '');
-    if(!isActive(d)) return '<li class="off" data-k="'+k+'"><span class="day">'+label+'</span><span class="tm">Libre'+(r?' · '+r.time:'')+tag+'</span><span class="mini'+(r?' '+r.rank:'')+'" style="margin:0">'+(r?r.rank:'–')+'</span></li>';
-    const pending = k===todayKey && !r;
-    return '<li data-k="'+k+'"><span class="day">'+label+'</span><span class="tm">'+(r?r.time:(pending?'Pendiente':'Sin registro'))+tag+'</span><span class="mini '+(r?r.rank:'')+'" style="margin:0">'+(r?r.rank:(pending?'·':'✕'))+'</span></li>';
-  }).join('');
-  $('hist').querySelectorAll('li').forEach(li=>li.onclick=()=>openManual(li.dataset.k));
-
-  // Logros: fondo
-  $('fundLabel').textContent = 'Fondo de '+MONL[now.getMonth()];
-  $('fundMonth').innerHTML = soles(mEarn).replace('S/ ','S/ ')+'<small>/'+s.fund.cap+'</small>';
-  $('fundBar').style.width = Math.min(100, s.fund.cap ? mEarn/s.fund.cap*100 : 0)+'%';
-  $('fundBal').textContent = soles(fundEarned() - fundSpent());
-  $('fundTotal').textContent = soles(fundEarned());
-  $('fundSpent').textContent = soles(fundSpent());
-  const allAchNoPlat = achs.filter(a=>!a.platino).every(a=>a.on);
-  $('rewards').innerHTML = REWARD_SLOTS.map(r=>{
-    const prize = s.rewards[r.id];
-    const unlocked = r.test(info, level, allAchNoPlat);
-    const claimed = state.rewardsClaimed[r.id];
-    const st = claimed ? '<span class="st got">Cobrado</span>' : unlocked ? '<button class="st ready" data-claim="'+r.id+'">Cobrar</button>' : '<span class="st">Bloqueado</span>';
-    return '<li class="'+(unlocked?'':'lock')+'"><div class="rw"><small>'+r.n+'</small><b>'+(prize?esc(prize):'<span style="color:var(--muted);font-weight:500">Sin definir · ponlo en Ajustes</span>')+'</b></div>'+st+'</li>';
-  }).join('');
-  $('rewards').querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>{
-    if(!confirm('¿Marcar este premio como cobrado?')) return;
-    state.rewardsClaimed[b.dataset.claim] = keyOf(new Date()); save(); render(); toast('Premio cobrado. Te lo ganaste.');
-  });
-
-  // Logros: platino
-  const normal = achs.filter(a=>!a.platino);
-  const gotN = normal.filter(a=>a.on).length;
-  $('platNum').innerHTML = got+'<small>/'+achs.length+'</small>';
-  $('platBar').style.width = (got/achs.length*100)+'%';
-  $('platCard').classList.toggle('won', achs[achs.length-1].on);
-  $('trophy').style.color = achs[achs.length-1].on ? 'var(--hi)' : 'var(--line)';
-  $('platHint').textContent = achs[achs.length-1].on ? '¡Platinado! Disciplina completa.' : 'Te faltan '+(normal.length-gotN)+' logros para platinar.';
-  $('achs').innerHTML = achs.map(a=>
-    '<div class="ach'+(a.on?' on':'')+(a.platino?' platino':'')+'"><div class="ic"><span>'+a.ic+'</span></div><div><div class="n">'+a.n+'</div><div class="h">'+a.h+'</div></div></div>').join('');
-
-  renderAgenda();
-  renderHorario();
-}
-
-function renderTodayCard(todayKey, now){
-  const items = [];
-  const nowM = now.getHours()*60+now.getMinutes();
-  const ev = state.cache.events[todayKey];
-  if(ev){
-    const o = organizeDay(ev.list);
-    o.main.filter(e=>e.e2 > nowM).slice(0,3).forEach(e=>{
-      const live = e.s <= nowM;
-      const tag = e.hasEval ? '<span class="pill late">Evaluación</span>' : live ? '<span class="pill late">Ahora</span>' : (e.location?'<span class="pill">'+esc(e.location)+'</span>':'');
-      items.push('<li><span class="hm'+(live?' now':'')+'">'+e.start+'</span><span class="tx">'+esc(e.title)+'</span>'+tag+'</li>');
-    });
-  }
-  const g = taskGroups(todayKey);
-  const tk = g.late.concat(g.day).filter(t=>!t.done);
-  tk.slice(0,3).forEach(t=>{
-    const late = t.due && t.due.slice(0,10) < todayKey;
-    items.push('<li><span class="hm">'+(late?'!':'◇')+'</span><span class="tx">'+esc(t.title)+'</span><span class="pill'+(late?' late':'')+'">'+(late?'Vencida':t.sourceLabel)+'</span></li>');
-  });
-  if(tk.length > 3) items.push('<li><span class="hm"></span><span class="tx" style="color:var(--muted);font-weight:500">+'+(tk.length-3)+' misiones más</span></li>');
-  if(!items.length){
-    items.push(online()
-      ? '<li><span class="tx" style="color:var(--muted);font-weight:500;white-space:normal">Nada pendiente para hoy. Agrega misiones desde Agenda.</span></li>'
-      : '<li><span class="tx" style="color:var(--muted);font-weight:500;white-space:normal">Conecta tu Notion y tu Calendar en Ajustes para ver tu día aquí.</span></li>');
-  }
-  $('todayList').innerHTML = items.join('');
-}
-
-function renderAgenda(){
-  const today = keyOf(new Date());
-  const d = fromKey(agDay);
-  const diff = Math.round((d - fromKey(today))/86400000);
-  $('agDay').textContent = diff===0 ? 'Hoy' : diff===1 ? 'Mañana' : diff===-1 ? 'Ayer' : DOW[d.getDay()];
-  $('agSub').textContent = DOW[d.getDay()]+' '+d.getDate()+' de '+MONL[d.getMonth()];
-  const setup = $('agSetup');
-  if(!online()){
-    setup.innerHTML = '<div class="setup"><b>Conecta tu agenda</b><p>'+(conn.checked && conn.error && state.settings.apiKey ? esc(conn.error)+'. ' : '')+
-      'Pon la clave de la app en <b>Ajustes → Conexión</b> para ver aquí tus eventos de Google Calendar y tus tareas de Notion.</p></div>';
+  let b = '';
+  const missPrev = !state.weeks[prev] && prev >= state.start;
+  if(!state.weeks[cur]){
+    const wkend = now.getDay() === 0 || now.getDay() >= 5;
+    b += '<button class="cta" data-rv="'+cur+'"><span>REVISIÓN SEMANAL<small>'+(wkend ? 'Es fin de semana: buen momento para hacerla.' : 'Hazla cuando quieras antes del domingo.')+'</small></span></button>';
   } else {
-    const miss = [];
-    if(!conn.notion) miss.push('Notion (NOTION_TOKEN)');
-    if(!conn.calendar) miss.push('Google Calendar (GCAL_ICS_URL)');
-    const bad = (state.cache.sources||[]).filter(x=>!x.ok);
-    let html = '';
-    if(miss.length) html += '<div class="setup"><b>Falta configurar</b><p>En Vercel falta: '+miss.join(' y ')+'.</p></div>';
-    if(state.cache.error && conn.notion) html += '<div class="setup"><b>No pude cargar tus tareas</b><p>'+esc(state.cache.error)+'</p></div>';
-    if(bad.length) html += '<div class="setup"><b>Notion no deja leer</b><p>'+bad.map(x=>esc((state.cache.meta[x.key]||{}).label||x.key)+': '+esc(x.hint||x.error)).join('<br>')+'</p></div>';
-    setup.innerHTML = html;
+    b += '<button class="doneline" data-rv="'+cur+'"><span>✓ Semana revisada</span><em>EDITAR ›</em></button>';
   }
-  // Eventos
-  const ev = state.cache.events[agDay];
-  $('agEventsCard').style.display = (online() && conn.calendar) || ev ? '' : 'none';
-  const nowM = new Date().getHours()*60+new Date().getMinutes();
-  if(ev){
-    const o = organizeDay(ev.list);
-    const isToday = agDay===today;
-    $('agEvCount').textContent = o.info.map(i=>i.title).join(' · ');
-    let html = '';
-    if(isToday){
-      const cur = o.flat.filter(e=>e.s<=nowM && e.e2>nowM).sort((a,b)=>(a.e2-a.s)-(b.e2-b.s))[0];
-      const nxt = o.flat.find(e=>e.s>nowM);
-      if(cur || nxt){
-        html += '<li class="nownext">'+
-          (cur?'<div><small>Ahora · hasta '+cur.end+'</small><b>'+esc(cur.title)+'</b></div>':'<div><small>Ahora</small><b style="color:var(--muted)">Libre</b></div>')+
-          (nxt?'<div><small>Siguiente · '+nxt.start+'</small><b>'+esc(nxt.title)+'</b></div>':'<div><small>Siguiente</small><b style="color:var(--muted)">Nada más hoy</b></div>')+'</li>';
-      }
-    }
-    const row = (e, child) => {
-      const past = agDay < today || (isToday && e.e2 <= nowM);
-      const kl = KIND_LABEL[e.kind];
-      const tags = (kl && !child ? '<span class="pill k-'+e.kind+'">'+kl+'</span>' : '')+(e.location?'<span class="pill">'+esc(e.location)+'</span>':'');
-      return '<li class="'+(past?'past':'')+(child?' child':'')+' k-'+e.kind+'"><div class="t"><b>'+e.start+'</b><small>'+e.end+'</small></div>'+
-        '<div class="n"><b>'+(e.kind==='eval'?'📝 ':'')+esc(e.title)+'</b>'+(tags?'<div class="meta">'+tags+'</div>':'')+'</div></li>'+
-        (e.kids||[]).map(k=>row(Object.assign({},k,{title:k.title.indexOf(e.title+':')===0?k.title.slice(e.title.length+1).trim():k.title}),true)).join('');
-    };
-    html += '<li class="grp-h">Compromisos</li>';
-    html += o.main.length ? o.main.map(e=>row(e,false)).join('') : '<li class="empty">Sin compromisos este día.</li>';
-    if(o.routine.length){
-      html += '<li class="grp-h">Rutina</li><li class="routine">'+o.routine.map(r=>{
-        const past = agDay < today || (isToday && r.e2 <= nowM);
-        return '<span class="'+(past?'past':'')+'"><b>'+r.start+'</b> '+esc(r.title)+'</span>';
-      }).join('')+'</li>';
-    }
-    $('agEvents').innerHTML = html;
-  } else {
-    $('agEvCount').textContent = '';
-    $('agEvents').innerHTML = '<li class="empty">'+(eventsLoading[agDay]?'Cargando…':'Sin datos todavía.')+'</li>';
-  }
-  // Tareas
-  const hasTasks = online() && conn.notion;
-  $('agTasksCard').style.display = hasTasks || (state.cache.tasks||[]).length ? '' : 'none';
-  $('fab').classList.toggle('show', hasTasks && document.getElementById('v-agenda').classList.contains('on'));
-  const g = taskGroups(agDay);
-  const sec = (title, arr, cls) => arr.length ? '<div class="grp '+(cls||'')+'">'+title+'</div><ul class="tasks">'+arr.map(taskRow).join('')+'</ul>' : '';
-  let html = '';
-  if(agDay===today) html += sec('Vencidas', g.late, 'late');
-  html += sec(agDay===today?'Para hoy':'Para este día', g.day);
-  html += sec('Próximos 7 días', g.next);
-  if(agDay===today) html += sec('Sin fecha', g.none);
-  const pendingCount = g.late.concat(g.day).filter(t=>!t.done).length;
-  $('agTaskCount').textContent = pendingCount ? pendingCount+' pendiente'+(pendingCount>1?'s':'') : '';
-  $('agTasks').innerHTML = html || '<p class="empty">'+(tasksLoading?'Cargando…':'Nada pendiente. Toca + para agregar una misión.')+'</p>';
-  $('agTasks').querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>toggleTask(b.dataset.task));
-  const at = state.cache.syncedAt ? new Date(state.cache.syncedAt) : null;
-  $('agSync').textContent = at ? 'Actualizado '+pad(at.getHours())+':'+pad(at.getMinutes())+' · se refresca al abrir esta tab' : '';
-}
-function taskRow(t){
-  const today = keyOf(new Date());
-  const d = t.due ? t.due.slice(0,10) : null;
-  const late = d && d < today && !t.done;
-  const dl = d ? (d===today?'Hoy':(()=>{const x=fromKey(d);return DOW[x.getDay()].slice(0,3)+' '+x.getDate();})()) : '';
-  const tx = state.taskXp[t.id];
-  const meta = '<span class="pill">'+esc(t.sourceLabel)+'</span>'+(t.extra?'<span class="pill">'+esc(t.extra)+'</span>':'')+
-    (dl?'<span class="pill'+(late?' late':'')+'">'+dl+'</span>':'')+(t.priority==='Alta'?'<span class="pill alta">Alta</span>':'');
-  return '<li class="'+(t.done?'done':'')+'"><button class="tbox'+(t.done?' on':'')+(busyTasks[t.id]?' busy':'')+'" data-task="'+t.id+'" aria-label="Completar"></button>'+
-    '<div class="tt"><b>'+esc(t.title)+'</b><div class="meta">'+meta+'</div></div><span class="xpg">'+(t.done&&tx?'+'+tx.xp:'+'+taskReward(t))+' XP</span></li>';
-}
-let busyTasks = {};
-async function toggleTask(id){
-  const t = (state.cache.tasks||[]).find(x=>x.id===id);
-  if(!t || busyTasks[id]) return;
-  const makeDone = !t.done;
-  busyTasks[id] = true;
-  const prev = t.status;
-  t.done = makeDone;
-  if(makeDone){ const xp = taskReward(t); state.taskXp[id] = {xp, date:keyOf(new Date()), prevStatus:prev}; t.status = null; unlockAudio(); blip(); toast('+'+xp+' XP · misión cumplida'); }
-  else { const px = state.taskXp[id]; delete state.taskXp[id]; t.status = px && px.prevStatus; }
-  save(); render();
-  try{
-    const d = await api('/api/tasks', {method:'PATCH', body:{id, source:t.source, done:makeDone, prevStatus:makeDone?null:t.status}});
-    Object.assign(t, d.task);
-  }catch(e){
-    t.done = !makeDone;
-    if(makeDone) delete state.taskXp[id];
-    toast('No se pudo actualizar Notion: '+e.message);
-  }
-  delete busyTasks[id]; save(); render();
+  if(missPrev) b += '<button class="warn" data-rv="'+prev+'" style="margin-top:14px"><span>Te falta la semana pasada · repárala ›</span></button>';
+  $('banner').innerHTML = b;
+
+  $('colL').innerHTML = SLOTS.filter(s=>s.side==='L').map(slotBtn).join('');
+  $('colR').innerHTML = SLOTS.filter(s=>s.side==='R').map(slotBtn).join('');
+  $('colB').innerHTML = SLOTS.filter(s=>s.side==='B').map(slotBtn).join('');
+
+  $('inv').innerHTML = SLOTS.filter(s=>s.on).map(s=>{
+    const it = itemOf(s.id);
+    return '<li data-s="'+s.id+'"><span class="ic" style="--q:'+it.tier.c+'">'+svg(s.id)+'</span>'+
+      '<div class="tx"><b style="color:'+it.tier.c+'">'+esc(it.name)+'</b><small>'+s.stat+' '+it.ilvl+' · '+s.area+'</small></div>'+
+      '<div class="du" style="color:var(--'+(durCls(it.dur)||'ok')+')">'+it.dur+'%<small>'+durTxt(it.dur)+'</small></div></li>';
+  }).join('');
+  $('howCard').hidden = Object.keys(state.weeks).length >= 2;
 }
 
-// ---- Horario (semana tipo, ciclo 2026-2) ----
-const HZ_START = 5, HZ_END = 22, HZ_PH = 20;
-const HB = (s,e,t,sub,k)=>({s,e,t,sub,k,sm:toMin(s),em:toMin(e)});
-const HZ_RUT = HB('05:00','05:45','Rutina','despertar y desayuno','meal');
-const HZ_ALM = HB('13:00','13:30','Almuerzo','','meal');
-const hzCena = (s,e)=>HB(s,e,'Cena','','meal');
-const hzMove = (s,e)=>HB(s,e,'Traslado','','move');
-const hzPertel = (s,e)=>HB(s,e,'Pertel','oficina','pertel');
-const hzStudy = (s,e)=>HB(s,e,'Estudio en la U','biblioteca / repaso','study');
-const HZ_RUT6 = HB('06:00','06:45','Rutina','despertar y desayuno','meal'); // lunes, martes y jueves
-const HZ_PERTEL_DAY = [HZ_RUT6, hzPertel('08:00','13:00'), HZ_ALM, hzPertel('13:30','18:00'), hzCena('19:00','19:30')];
-const HZ_CIV = HB('07:00','10:00','Derecho Civil III','N-305','u');
-const HZ_PEN = HB('07:00','10:00','Derecho Penal II','N-302','u');
-const HZ_MIE_PM = [HB('16:00','18:00','Lógica y Argumentación','01-404','u'), HB('18:00','21:00','Filosofía del Derecho','01-503','u'), hzCena('21:00','21:30')];
-const HZ_VIE_PM = [HB('16:00','18:00','Lógica y Argumentación','I1-508','u'), hzCena('18:30','19:00')];
-const HZ_JUE = [HZ_RUT6, HZ_CIV, hzMove('10:00','10:30'), hzPertel('10:30','13:00'), HZ_ALM, hzPertel('13:30','17:30'), hzMove('17:30','18:00'), HB('18:00','20:00','Procesal Civil I','N-303','u'), hzCena('20:00','20:30')];
-const HZ_SAB = [HZ_RUT, HB('07:00','10:00','Derecho Penal II','02-401','u'), HB('10:00','13:00','Procesal Civil I','A1-408','u'), HZ_ALM, HB('15:00','17:00','Estudio / repaso','','study'), hzCena('19:30','20:00')];
-const hzGapPertel = [hzMove('10:00','10:30'), hzPertel('10:30','13:00'), HZ_ALM, hzPertel('13:30','15:30'), hzMove('15:30','16:00')];
-const hzGapStudy = [hzStudy('10:00','13:00'), HZ_ALM, hzStudy('13:30','16:00')];
-const HZ_PLANS = {
-  vigente:{d:'Pertel lunes, martes y jueves; miércoles y viernes, estudio en la U.',
-    days:[HZ_PERTEL_DAY, HZ_PERTEL_DAY, [HZ_RUT, HZ_CIV].concat(hzGapStudy, HZ_MIE_PM), HZ_JUE, [HZ_RUT, HZ_PEN].concat(hzGapStudy, HZ_VIE_PM), HZ_SAB]},
-  alternativa:{d:'Pertel en todos los huecos de lunes a viernes.',
-    days:[HZ_PERTEL_DAY, HZ_PERTEL_DAY, [HZ_RUT, HZ_CIV].concat(hzGapPertel, HZ_MIE_PM), HZ_JUE, [HZ_RUT, HZ_PEN].concat(hzGapPertel, HZ_VIE_PM), HZ_SAB]}
+// ---- Detalle de ranura ----
+function raiseTxt(id){
+  return {
+    head:'Hacer '+esc(S().practice)+' '+target('head')+' veces por semana y calificar cómo estuvo tu cabeza.',
+    chest:'Entrenar '+target('chest')+' veces por semana.',
+    waist: Number(S().budget) ? 'Gastar como máximo S/ '+S().budget+' por semana y tener claro en qué se va tu plata.'
+                               : 'Anotar cuánto gastas cada semana. Define un presupuesto semanal en Ajustes para poder llenarla.',
+    off:'Terminar '+target('off')+' tareas de Pertel por semana (se cuentan solas desde Notion).'
+  }[id];
+}
+function openDetail(id){
+  const s = SLOTS.find(x=>x.id===id);
+  $('dtSlot').textContent = s.slot+' · '+s.area;
+  if(!s.on){
+    $('dtName').textContent = 'Ranura bloqueada'; $('dtName').style.color = 'var(--muted)';
+    $('dtSub').textContent = s.stat;
+    $('dtBody').innerHTML = '<p class="sd">Esta área ('+s.area+') se activa en una versión futura. Primero, que las 4 activas se vuelvan costumbre.</p>';
+    return show('detail');
+  }
+  const it = itemOf(id), next = TIERS[it.t+1];
+  $('dtName').textContent = it.name; $('dtName').style.color = it.tier.c;
+  $('dtSub').textContent = it.tier.nm+' · Nivel de objeto '+it.ilvl+' · '+s.stat;
+  const cur = weekKey(new Date()), ks = [];
+  for(let i=7; i>=0; i--) ks.push(addDays(cur,-7*i));
+  $('dtBody').innerHTML =
+    '<div class="label">Durabilidad</div>'+
+    '<div style="display:flex;align-items:center;gap:10px;margin:6px 0 14px"><div class="bar" style="height:10px"><i style="width:'+it.dur+'%;background:var(--'+(durCls(it.dur)||'ok')+')"></i></div><b style="font-family:var(--display);font-size:20px">'+it.dur+'%</b></div>'+
+    '<div class="label">Últimas 8 semanas</div>'+
+    '<div class="hist8">'+ks.map(k=>{ const v = scoreOf(id,k); return '<div class="'+(k===cur?'cur':'')+'" style="height:'+Math.max(3,v)+'%;'+(v?'background:'+it.tier.c:'')+'" title="'+v+'"></div>'; }).join('')+'</div>'+
+    '<div class="hist8l">'+ks.map(k=>'<span>'+fromKey(k).getDate()+'</span>').join('')+'</div>'+
+    '<p class="sd" style="margin-top:14px"><b style="color:var(--ink)">Qué la sube:</b> '+raiseTxt(id)+'</p>'+
+    '<p class="sd">'+(next ? 'Faltan <b style="color:'+next.c+'">'+(next.min-it.total)+' pts</b> para calidad '+next.nm+'.' : 'Calidad máxima. Mantén la durabilidad.')+'</p>';
+  show('detail');
+}
+
+// ---- Revisión semanal ----
+let rv = null;
+const RV = {
+  head:  {q:()=>'Sesiones de '+esc(S().practice), rq:'¿Cómo estuvo tu cabeza esta semana?'},
+  chest: {q:()=>'Entrenamientos', rq:'¿Cómo se sintió tu cuerpo?'},
+  waist: {q:()=>'¿Cuánto gastaste esta semana? (S/)', rq:'¿Qué tan en orden estuvo tu plata?', money:true},
+  off:   {q:()=>'Tareas de Pertel terminadas', rq:'¿Qué tan productivo fuiste?'}
 };
-const HZ_AB = {'Pertel':'Pertel','Derecho Civil III':'Civil III','Derecho Penal II':'Penal II','Procesal Civil I':'Proc. Civil','Lógica y Argumentación':'Lógica','Filosofía del Derecho':'Filo.','Estudio en la U':'Estudio','Estudio / repaso':'Estudio'};
-// Asistencia (prueba): solo clases, Pertel y estudio. Se guarda en state.attend[fecha][horaInicio].
-const HZ_ATT = ['ok','late','miss'];
-const HZ_ATT_TXT = {ok:'✓', late:'T', miss:'✕'};
-const HZ_ATT_LBL = {ok:'asistí', late:'tarde', miss:'falté'};
-const hzTracks = b => b.k==='u' || b.k==='pertel' || b.k==='study';
-let hzDay = null;
-function hzWeek(){
-  const m = new Date(); m.setHours(0,0,0,0); m.setDate(m.getDate() - ((m.getDay()+6)%7));
-  return [0,1,2,3,4,5].map(i=>{ const d = new Date(m); d.setDate(m.getDate()+i); return d; });
-}
-function renderHorario(){
-  const now = new Date(), nowM = now.getHours()*60+now.getMinutes(), todayKey = keyOf(now);
-  const planId = HZ_PLANS[state.settings.hzPlan] ? state.settings.hzPlan : 'vigente';
-  const plan = HZ_PLANS[planId];
-  const week = hzWeek(), todayIdx = now.getDay()===0 ? -1 : now.getDay()-1;
-  if(hzDay === null) hzDay = todayIdx < 0 ? 0 : todayIdx;
-  const started = (k, b) => k < todayKey || (k === todayKey && b.sm <= nowM);
-
-  // Ahora / siguiente
-  let curT, curS = 'Ahora', nxt, nxtS = 'Siguiente';
-  if(todayIdx < 0){ curT = 'Domingo libre'; nxt = plan.days[0].find(hzTracks); nxtS = 'Lunes · '+nxt.s; }
-  else{
-    const list = plan.days[todayIdx];
-    const cur = list.find(b=>b.sm<=nowM && nowM<b.em);
-    nxt = list.find(b=>b.sm>nowM && b.k!=='move');
-    curT = cur ? (cur.k==='move' ? 'En camino' : cur.t) : (nowM < HZ_START*60 || nowM >= HZ_END*60 ? 'Descanso' : 'Tiempo libre');
-    if(cur) curS = 'Ahora · hasta '+cur.e;
-    if(nxt) nxtS = 'Siguiente · '+nxt.s;
+function openReview(k){
+  const old = state.weeks[k] || {};
+  rv = {week:k, data:{}, notion:null};
+  ACTIVE.forEach(id=>{ rv.data[id] = Object.assign({n: RV[id].money ? '' : 0, r:0}, old[id]||{}); });
+  renderReview(); show('review');
+  if(canApi()){
+    pertelDone(k).then(n=>{
+      if(!rv || rv.week !== k) return;
+      rv.notion = n;
+      if(!state.weeks[k]) rv.data.off.n = n; // solo autocompleta si la semana no estaba guardada
+      renderReview();
+    }).catch(()=>{ if(rv && rv.week === k){ rv.notion = 'err'; renderReview(); } });
   }
-  $('hzNow').innerHTML = '<li class="nownext"><div><small>'+curS+'</small><b>'+esc(curT)+'</b></div>'+
-    '<div><small>'+nxtS+'</small><b'+(nxt?'':' style="color:var(--muted)"')+'>'+(nxt?esc(nxt.t):'Nada más hoy')+'</b></div></li>';
-
-  // Selector de día
-  $('hzDays').innerHTML = week.map((d,i)=>'<button class="'+(i===hzDay?'on':'')+(i===todayIdx?' today':'')+'" data-d="'+i+'" aria-label="'+DOW[d.getDay()]+' '+d.getDate()+'"><b>'+DOW1[d.getDay()]+'</b><small>'+d.getDate()+'</small></button>').join('');
-
-  // Día elegido
-  const dDate = week[hzDay], dKey = keyOf(dDate), marks = state.attend[dKey] || {};
-  const dList = plan.days[hzDay], tracked = dList.filter(hzTracks);
-  $('hzDayTitle').textContent = (dKey===todayKey ? 'Hoy · ' : '')+DOW[dDate.getDay()]+' '+dDate.getDate();
-  $('hzDayCount').textContent = 'ASISTENCIA '+tracked.filter(b=>marks[b.s]==='ok'||marks[b.s]==='late').length+'/'+tracked.length;
-  $('hzList').innerHTML = dList.map(b=>{
-    const minor = !hzTracks(b), st = marks[b.s];
-    const live = dKey===todayKey && b.sm<=nowM && nowM<b.em;
-    const tags = (live?'<span class="pill late">Ahora</span>':'')+(b.sub && !minor?'<span class="pill">'+esc(b.sub)+'</span>':'');
-    return '<li class="hk-'+b.k+(minor?' minor':'')+'"><div class="t"><b>'+b.s+'</b><small>'+b.e+'</small></div>'+
-      '<div class="n"><b>'+esc(b.t)+'</b>'+(tags?'<div class="meta">'+tags+'</div>':'')+'</div>'+
-      (minor?'':'<button class="att '+(st||'')+'" data-att="'+b.s+'"'+(started(dKey,b)?'':' disabled')+' aria-label="Asistencia de '+esc(b.t)+': '+(st?HZ_ATT_LBL[st]:'sin marcar')+'">'+(st?HZ_ATT_TXT[st]:'·')+'</button>')+'</li>';
+}
+function renderReview(){
+  const k = rv.week, cur = weekKey(new Date()), prev = addDays(cur,-7);
+  $('rvSub').textContent = rangeLbl(k)+'. Sé honesto: la app solo sirve si los números son reales.';
+  $('rvSeg').innerHTML = '<div class="seg"><button data-wk="'+cur+'" class="'+(k===cur?'on':'')+'">Esta semana</button><button data-wk="'+prev+'" class="'+(k===prev?'on':'')+'">Semana pasada</button></div>';
+  $('rvBody').innerHTML = ACTIVE.map(id=>{
+    const s = SLOTS.find(x=>x.id===id), e = rv.data[id], c = itemOf(id).tier.c, cfg = RV[id];
+    let input;
+    if(cfg.money){
+      input = '<input class="in" type="number" min="0" step="0.1" inputmode="decimal" data-n="'+id+'" value="'+esc(e.n)+'" placeholder="0">'+
+        '<div class="hint">'+(Number(S().budget) ? 'Presupuesto: S/ '+S().budget+' por semana.' : 'Sin presupuesto definido (Ajustes): cuenta a medias.')+'</div>';
+    } else {
+      let hint = 'Meta: '+target(id)+' por semana.';
+      if(id==='off') hint += rv.notion === 'err' ? ' No pude leer Notion.' : rv.notion != null ? ' Notion: '+rv.notion+' hechas esa semana.' : canApi() ? ' Leyendo Notion…' : '';
+      input = '<div class="step"><button data-step="'+id+'" data-d="-1" aria-label="menos">−</button><output>'+e.n+'</output><button data-step="'+id+'" data-d="1" aria-label="más">+</button></div><div class="hint">'+hint+'</div>';
+    }
+    return '<div class="rv" style="--q:'+c+'"><div class="rvh">'+svg(id)+'<b>'+s.area+'</b><span>'+s.slot+'</span></div>'+
+      '<div class="rq">'+cfg.q()+'</div>'+input+
+      '<div class="rq">'+cfg.rq+'</div><div class="rate">'+RATE_TXT.map((t,i)=>'<button data-rate="'+id+'" data-v="'+(i+1)+'" class="'+(e.r===i+1?'on':'')+'">'+(i+1)+'<small>'+t+'</small></button>').join('')+'</div></div>';
   }).join('');
-
-  // Semana
-  const top = m => ((m-HZ_START*60)/60*HZ_PH)+'px';
-  let g = '<div></div>'+week.map((d,i)=>'<div class="hd'+(i===hzDay?' on':'')+(i===todayIdx?' today':'')+'">'+DOW[d.getDay()].slice(0,3)+'</div>').join('');
-  g += '<div class="hz-times">'; for(let h=HZ_START+1; h<HZ_END; h+=2) g += '<span style="top:'+top(h*60)+'">'+h+'</span>'; g += '</div>';
-  let pm = 0, um = 0, due = 0, went = 0;
-  plan.days.forEach((list,i)=>{
-    const k = keyOf(week[i]), mk = state.attend[k] || {};
-    g += '<button class="hz-col'+(i===hzDay?' on':'')+'" data-d="'+i+'" aria-label="Ver '+DOW[week[i].getDay()]+'">'+list.map(b=>{
-      const dur = b.em-b.sm;
-      if(b.k==='pertel') pm += dur; if(b.k==='u') um += dur;
-      if(hzTracks(b) && started(k,b)){ due++; if(mk[b.s]==='ok'||mk[b.s]==='late') went++; }
-      return '<i class="hz-blk hk-'+b.k+'" style="top:'+top(b.sm)+';height:'+(dur/60*HZ_PH-1)+'px">'+(dur>=90 && HZ_AB[b.t] ? HZ_AB[b.t] : '')+'</i>';
-    }).join('')+(i===todayIdx && nowM>=HZ_START*60 && nowM<HZ_END*60 ? '<i class="hz-now" style="top:'+top(nowM)+'"></i>' : '')+'</button>';
-  });
-  $('hzGrid').innerHTML = g;
-  $('hzPlan').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.p===planId));
-  $('hzPlanHint').textContent = plan.d;
-  const hrs = m => String(m/60).replace('.',',')+'<small>h</small>';
-  $('hzPertel').innerHTML = hrs(pm); $('hzU').innerHTML = hrs(um);
-  $('hzAtt').innerHTML = went+'<small>/'+due+'</small>';
 }
-$('v-horario').addEventListener('click', e=>{
-  const a = e.target.closest('[data-att]'), d = e.target.closest('[data-d]'), p = e.target.closest('[data-p]');
-  if(a){
-    const k = keyOf(hzWeek()[hzDay]), day = state.attend[k] || (state.attend[k] = {});
-    const i = HZ_ATT.indexOf(day[a.dataset.att]);
-    if(i === HZ_ATT.length-1) delete day[a.dataset.att]; else day[a.dataset.att] = HZ_ATT[i+1];
-    if(!Object.keys(day).length) delete state.attend[k];
-    save();
-  }
-  else if(d) hzDay = +d.dataset.d;
-  else if(p){ state.settings.hzPlan = p.dataset.p; save(); }
-  else return;
-  renderHorario();
+$('rvBody').addEventListener('click', ev=>{
+  const st = ev.target.closest('[data-step]'), ra = ev.target.closest('[data-rate]');
+  if(st){ const e = rv.data[st.dataset.step]; e.n = Math.max(0, Math.min(50, (Number(e.n)||0) + Number(st.dataset.d))); renderReview(); }
+  if(ra){ rv.data[ra.dataset.rate].r = Number(ra.dataset.v); renderReview(); }
 });
-
-function nightKey(){ const d = new Date(); if(d.getHours() < 12) d.setDate(d.getDate()-1); return keyOf(d); }
-function pruneNight(){ const ks = Object.keys(state.night).sort(); while(ks.length > 14) delete state.night[ks.shift()]; }
-function renderNightCount(){
-  const arr = state.night[nightKey()] || [];
-  const n = NIGHT_ITEMS.filter((_,i)=>arr[i]).length;
-  $('ckCount').textContent = n+'/'+NIGHT_ITEMS.length;
-  const h = new Date().getHours();
-  $('nightDot').classList.toggle('show', h >= 20 && n < NIGHT_ITEMS.length);
-}
-function tickClock(){ const n=new Date(); $('clock').textContent = pad(n.getHours())+':'+pad(n.getMinutes()); }
-
-// ---- Navegación ----
-let currentView = 'inicio';
-function go(v){
-  currentView = v;
-  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on', x.id==='v-'+v));
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on', b.dataset.go===v));
-  if(v==='ajustes') fillSettings();
-  if(v==='agenda'){ refreshAgenda(); }
-  if(v==='horario'){ hzDay = null; renderHorario(); }
-  $('fab').classList.toggle('show', v==='agenda' && online() && conn.notion);
-  window.scrollTo(0,0);
-}
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click', e=>{ e.stopPropagation(); go(b.dataset.go); }));
-function refreshAgenda(){ renderAgenda(); loadTasks(); loadEvents(agDay); }
-$('agPrev').onclick = ()=>{ const d = fromKey(agDay); d.setDate(d.getDate()-1); agDay = keyOf(d); renderAgenda(); loadEvents(agDay); };
-$('agNext').onclick = ()=>{ const d = fromKey(agDay); d.setDate(d.getDate()+1); agDay = keyOf(d); renderAgenda(); loadEvents(agDay); };
-
-// ---- Nueva misión ----
-let ntSource = 'u';
-$('fab').onclick = ()=>{
-  $('ntTitle').value=''; $('ntErr').textContent='';
-  $('ntDate').value = agDay; setNtSource(ntSource); show('newTask'); setTimeout(()=>$('ntTitle').focus(),50);
-};
-function setNtSource(s){
-  ntSource = s;
-  $('ntSrc').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.s===s));
-  const m = (state.cache.meta||{})[s];
-  const opts = m && m.extraOptions || [];
-  $('ntExtraWrap').style.display = opts.length ? '' : 'none';
-  $('ntExtra').innerHTML = '<option value="">—</option>'+opts.map(o=>'<option>'+esc(o)+'</option>').join('');
-}
-$('ntSrc').querySelectorAll('button').forEach(b=>b.onclick=()=>setNtSource(b.dataset.s));
-$('ntCancel').onclick = ()=>hide('newTask');
-$('ntSave').onclick = async ()=>{
-  const title = $('ntTitle').value.trim();
-  if(!title){ $('ntErr').textContent='Escribe la misión.'; return; }
-  $('ntSave').disabled = true; $('ntSave').textContent = 'Guardando…';
-  try{
-    const d = await api('/api/tasks', {method:'POST', body:{source:ntSource, title, date:$('ntDate').value||null, priority:$('ntPrio').value||null, extra:$('ntExtra').value||null}});
-    state.cache.tasks = (state.cache.tasks||[]).concat([d.task]); save();
-    hide('newTask'); render(); toast('Misión guardada en Notion');
-  }catch(e){ $('ntErr').textContent = e.message; }
-  $('ntSave').disabled = false; $('ntSave').textContent = 'Guardar misión';
-};
-
-// ---- Check-in ----
-function startCheckin(){
-  unlockAudio();
-  if(state.settings.code){ $('mCode').value=''; $('mErr').textContent=''; show('mission'); setTimeout(()=>$('mCode').focus(),50); }
-  else doCheckin();
-}
-$('mOk').onclick = ()=>{
-  if($('mCode').value.trim() === String(state.settings.code).trim()){ hide('mission'); doCheckin(); }
-  else { $('mErr').textContent = 'Código incorrecto. Anda a verlo.'; }
-};
-$('mCancel').onclick = ()=>hide('mission');
-
-function doCheckin(){
-  const now = new Date(), k = keyOf(now);
-  if(state.checkins[k] || tooEarly(now)) return;
-  const t = now.getHours()*60+now.getMinutes();
-  const target = wakeFor(now);
-  const rank = rankFor(t, toMin(target));
-  const money = isActive(now) ? moneyFor(rank, k) : 0;
-  const rec = {time:fmtMin(t), rank, xp:RANKS[rank].xp, money, target, ts:now.toISOString()};
-  state.checkins[k] = rec; save();
-  const msgs = (state.settings.messages||[]).filter(Boolean);
-  const msg = msgs.length ? msgs[Math.floor(Math.random()*msgs.length)] : '';
-  $('spRank').textContent = rank; $('spRank').className = 'rk '+rank;
-  $('spLabel').textContent = 'RANGO · '+RANKS[rank].label.toUpperCase();
-  $('spXp').textContent = '+'+rec.xp+' XP'+(money?' · +'+soles(money):'')+' · '+rec.time;
-  $('spMsg').textContent = msg;
-  show('splash'); fanfare(rank);
-  if(state.settings.voice && msg && 'speechSynthesis' in window){
-    setTimeout(()=>{ try{ const u = new SpeechSynthesisUtterance(msg); u.lang='es-MX'; speechSynthesis.speak(u);}catch(e){} }, 700);
-  }
-  render(); pushCheckin(k);
-}
-$('splash').onclick = ()=>hide('splash');
-
-// ---- Registro manual ----
-let manKey = null;
-function openManual(k){
-  const today = new Date(); today.setHours(0,0,0,0);
-  const d = fromKey(k);
-  if(d > today) return;
-  manKey = k;
-  const r = state.checkins[k];
-  $('manTitle').textContent = (k===keyOf(today)?'Hoy':DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()].toLowerCase());
-  $('manTime').value = r ? r.time : wakeFor(d);
-  $('manDel').style.display = r ? 'block' : 'none';
-  show('manual');
-}
-$('manSave').onclick = ()=>{
-  const v = $('manTime').value; if(!v) return;
-  const now = new Date();
-  if(manKey === keyOf(now) && toMin(v) > now.getHours()*60+now.getMinutes()) return toast('Esa hora todavía no llega');
-  const prev = state.checkins[manKey];
-  if(prev && !prev.manual && !confirm('Ya hiciste check-in real ese día ('+prev.time+', rango '+prev.rank+'). Si lo reemplazas queda como manual: mitad de XP y sin soles. ¿Seguro?')) return;
-  const target = wakeFor(fromKey(manKey));
-  const rank = rankFor(toMin(v), toMin(target));
-  state.checkins[manKey] = {time:v, rank, xp:Math.round(RANKS[rank].xp/2), money:0, target, manual:true, ts:new Date().toISOString()};
-  save(); render(); hide('manual'); toast('Registrado: rango '+rank); pushCheckin(manKey);
-};
-$('manDel').onclick = ()=>{
-  if(confirm('¿Borrar el registro de este día?')){ delete state.checkins[manKey]; save(); render(); hide('manual'); toast('Borrado'); pushCheckin(manKey); }
-};
-$('manCancel').onclick = ()=>hide('manual');
-
-// ---- Fondo: canje ----
-$('fundSpend').onclick = ()=>{
-  const bal = fundEarned() - fundSpent();
-  const a = prompt('¿Cuánto sacaste del fondo? (disponible '+soles(bal)+')');
-  if(a===null) return;
-  const amount = parseFloat(String(a).replace(',','.'));
-  if(!(amount>0)) return toast('Monto inválido');
-  if(amount > bal + 0.001) return toast('No te alcanza: tienes '+soles(bal));
-  const note = prompt('¿En qué? (opcional)') || '';
-  state.spent.push({date:keyOf(new Date()), amount, note}); save(); render(); toast('Canje registrado');
-};
-
-// ---- Audio ----
-let actx = null;
-function unlockAudio(){ try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); }catch(e){} }
-function tone(freqs, step, lastLen, vol){
-  if(!actx) return;
-  freqs.forEach((f,i)=>{
-    const o=actx.createOscillator(), g=actx.createGain();
-    o.type = 'triangle'; o.frequency.value = f;
-    const t = actx.currentTime + i*step, len = (i===freqs.length-1)?lastLen:0.22;
-    g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(vol,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+len);
-    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+len+0.05);
+$('rvBody').addEventListener('input', ev=>{
+  const id = ev.target.dataset.n; if(!id) return;
+  const v = ev.target.value.trim();
+  rv.data[id].n = v === '' ? '' : Math.max(0, Number(v)||0);
+});
+$('rvSeg').addEventListener('click', ev=>{ const b = ev.target.closest('[data-wk]'); if(b && b.dataset.wk !== rv.week) openReview(b.dataset.wk); });
+$('rvSave').onclick = ()=>{
+  const miss = ACTIVE.find(id=>!rv.data[id].r);
+  if(miss) return toast('Falta calificar: '+SLOTS.find(s=>s.id===miss).area);
+  if(rv.data.waist.n === '') return toast('Anota cuánto gastaste (aunque sea aproximado)');
+  const before = {}; ACTIVE.forEach(id=>{ before[id] = itemOf(id); });
+  const prevWeek = state.weeks[rv.week] || {};
+  state.weeks[rv.week] = Object.assign({at:new Date().toISOString()}, JSON.parse(JSON.stringify(rv.data)));
+  save();
+  let gained = 0, rows = '', ups = [];
+  ACTIVE.forEach(id=>{
+    const d = weekScore(id, rv.data[id]) - weekScore(id, prevWeek[id]);
+    gained += d;
+    rows += '<li>'+SLOTS.find(s=>s.id===id).area+'<em>'+(d>=0?'+':'')+d+'</em></li>';
+    const after = itemOf(id);
+    if(after.t > before[id].t) ups.push('<span style="color:'+after.tier.c+'">'+esc(after.name)+'</span>');
   });
-}
-function fanfare(rank){
-  const good = rank==='S'||rank==='A';
-  tone(good ? [523.25,659.25,783.99,1046.5] : [392,349.23,329.63], 0.11, 0.7, 0.3);
-}
-function blip(){ tone([783.99,1174.66], 0.07, 0.25, 0.18); }
+  hide('review'); rv = null; render();
+  $('gPts').textContent = (gained>=0?'+':'')+gained;
+  $('gList').innerHTML = rows;
+  $('gUp').innerHTML = ups.length ? 'Nuevo equipo: '+ups.join(', ') : '';
+  show('gain');
+};
+$('gain').onclick = ()=>{ hide('gain'); document.querySelectorAll('.slot:not(.lock)').forEach(el=>el.classList.add('pop')); };
 
 // ---- Ajustes ----
-let pendingTheme = null;
-function renderConn(){
-  const c = conn;
-  const tag = (ok, t) => '<span class="'+(ok?'ok':'')+'">'+(ok?'✓ ':'✕ ')+t+'</span>';
-  $('connState').innerHTML = !c.checked ? '<span>Revisando…</span>' :
-    tag(c.keyOk,'Clave') + tag(c.keyOk && c.notion,'Notion') + tag(c.keyOk && c.calendar,'Calendar') +
-    tag(c.keyOk && c.notion && !state.cache.ckError && !!state.cache.ckOkAt,'Respaldo') +
-    tag(c.keyOk && c.notion && (state.cache.sources||[]).length>0 && (state.cache.sources||[]).every(x=>x.ok),'Tareas');
-}
+let pickTheme = null;
 function fillSettings(){
-  const s = state.settings;
-  $('sName').value = s.name; $('sAge').value = s.age || '';
-  $('sGoals').value = (s.goals||[]).join('\n');
-  $('sWake').value = s.wake; $('sBed').value = s.bed;
-  $('sCode').value = s.code||''; $('sVoice').checked = !!s.voice;
-  $('sMsgs').value = (s.messages||[]).join('\n');
-  $('sKey').value = s.apiKey || '';
-  $('sPerS').value = s.fund.perS; $('sPerA').value = s.fund.perA; $('sCap').value = s.fund.cap;
-  const editable = fundEditable();
-  ['sPerS','sPerA','sCap'].forEach(id=>$(id).disabled = !editable);
-  $('fundLock').textContent = editable
-    ? (s.fundLockedAt ? 'Puedes cambiarlo hoy: los montos solo se editan del 1 al 3 de cada mes.' : 'Define tus montos. Después de guardar, solo se pueden cambiar del 1 al 3 de cada mes.')
-    : 'Bloqueado hasta el 1 del próximo mes. Así el techo no se sube en caliente.';
-  $('sRewards').innerHTML = REWARD_SLOTS.map(r=>'<div class="f"><label for="rw_'+r.id+'">'+r.n+'</label><input id="rw_'+r.id+'" autocomplete="off" value="'+esc(s.rewards[r.id]||'')+'" placeholder="¿Qué te vas a regalar?"></div>').join('');
-  pendingTheme = s.theme;
-  themePicker($('sThemes'), s.theme, t=>{ pendingTheme = t; state.settings.theme = t; save(); });
-  renderConn();
+  $('sName').value = S().name; $('sPractice').value = S().practice;
+  $('sMind').value = S().mindTarget; $('sBody').value = S().bodyTarget; $('sWork').value = S().workTarget;
+  $('sBudget').value = Number(S().budget) || ''; $('sKey').value = S().apiKey;
+  pickTheme = S().theme;
+  $('sThemes').innerHTML = THEMES.map(t=>
+    '<button class="th'+(t.id===pickTheme?' sel':'')+'" data-t="'+t.id+'" style="background:'+t.bg+'"><div class="sw" style="background:'+t.acc+'"><i style="background:'+t.hi+'"></i></div><div class="nm" style="color:#fff">'+t.nm+'</div></button>').join('');
 }
-$('sKeyEye').onclick = ()=>{
-  const i = $('sKey'); const show = i.type === 'password';
-  i.type = show ? 'text' : 'password'; $('sKeyEye').textContent = show ? 'Ocultar' : 'Ver';
-};
-function connDiagnosis(){
-  const c = conn;
-  if(c.keyOk){
-    const miss = [];
-    if(!c.notion) miss.push('NOTION_TOKEN'); if(!c.calendar) miss.push('GCAL_ICS_URL');
-    if(miss.length) return 'Clave correcta. En Vercel todavía falta: '+miss.join(' y ')+' (y después, Redeploy).';
-    const probs = [];
-    if(state.cache.ckError) probs.push('Respaldo de check-ins: la página "Disciplina" de Notion no está conectada. Ábrela en Notion → ••• → Conexiones → agrega tu integración.');
-    (state.cache.sources||[]).filter(x=>!x.ok).forEach(x=>probs.push('Tareas de '+((state.cache.meta||{})[x.key]||{label:x.key}).label+': '+(x.hint||x.error)+(x.key==='u'?' (página "U")':' (página "Trabajo - Pertel")')));
-    if(state.cache.calError) probs.push('Calendar: '+state.cache.calError);
-    return probs.length ? probs.join('\n') : 'Todo conectado.';
-  }
-  if(c.error) return 'No pude hablar con el servidor: '+c.error+'. Revisa que estés abriendo la app desde tu link de Vercel.';
-  if(!c.appKey) return 'El servidor todavía no tiene APP_KEY. Revisa que la variable se llame exactamente APP_KEY, que esté marcada para Production, y haz Redeploy en Vercel (las variables solo se aplican en un deploy nuevo).';
-  if(!c.sentLen) return 'Escribe la clave arriba.';
-  if(c.caseOnly) return 'Casi: la clave es igual pero con mayúsculas/minúsculas distintas. Toca VER y revisa (el celular a veces pone la primera letra en mayúscula).';
-  if(c.keyLen !== c.sentLen) return 'La clave no coincide: la de Vercel tiene '+c.keyLen+' caracteres y la que escribiste tiene '+c.sentLen+'. Toca VER para revisarla.';
-  return 'La clave no coincide, aunque tiene el mismo largo ('+c.keyLen+' caracteres). Toca VER y compárala letra por letra con la de Vercel.';
-}
-$('sTest').onclick = async ()=>{
-  state.settings.apiKey = $('sKey').value.trim(); save();
-  conn.checked = false; renderConn(); $('connMsg').textContent = 'Probando…';
-  await checkConn(); renderConn();
-  if(conn.keyOk){
-    $('connMsg').textContent = 'Clave correcta. Revisando Notion y Calendar…';
-    await Promise.all([syncCheckins(), loadTasks(), loadEvents(keyOf(new Date()))]);
-    renderConn();
-  }
-  $('connMsg').textContent = connDiagnosis();
-};
+$('sThemes').addEventListener('click', ev=>{
+  const b = ev.target.closest('.th'); if(!b) return;
+  pickTheme = b.dataset.t; applyTheme(pickTheme);
+  $('sThemes').querySelectorAll('.th').forEach(x=>x.classList.toggle('sel', x===b));
+});
+const clampInt = (v, lo, hi, def) => { const n = Math.round(Number(v)); return n >= lo && n <= hi ? n : def; };
 $('sSave').onclick = ()=>{
-  const s = state.settings;
-  s.name = $('sName').value.trim() || s.name;
-  const age = parseInt($('sAge').value,10); s.age = (age>=10 && age<=99) ? age : null;
-  s.goals = lines($('sGoals').value);
-  if($('sWake').value) s.wake = $('sWake').value;
-  if($('sBed').value) s.bed = $('sBed').value;
-  s.code = $('sCode').value.trim();
-  s.voice = $('sVoice').checked;
-  s.messages = lines($('sMsgs').value);
-  const newKey = $('sKey').value.trim();
-  const keyChanged = newKey !== s.apiKey; s.apiKey = newKey;
-  if(fundEditable()){
-    const n = (id, def) => { const v = parseFloat($(id).value); return v>=0 ? v : def; };
-    s.fund = {perS:n('sPerS',s.fund.perS), perA:n('sPerA',s.fund.perA), cap:n('sCap',s.fund.cap)};
-    s.fundLockedAt = keyOf(new Date());
-  }
-  REWARD_SLOTS.forEach(r=>{ s.rewards[r.id] = $('rw_'+r.id).value.trim(); });
-  if(pendingTheme) s.theme = pendingTheme;
-  save(); render(); fillSettings(); toast('Guardado');
-  if(keyChanged) boot();
+  const s = S();
+  s.name = $('sName').value.trim().slice(0,24);
+  s.practice = $('sPractice').value.trim().slice(0,30) || 'journaling';
+  s.mindTarget = clampInt($('sMind').value, 1, 14, s.mindTarget);
+  s.bodyTarget = clampInt($('sBody').value, 1, 14, s.bodyTarget);
+  s.workTarget = clampInt($('sWork').value, 1, 50, s.workTarget);
+  s.budget = Math.max(0, Number($('sBudget').value) || 0);
+  s.apiKey = $('sKey').value.trim();
+  s.theme = pickTheme;
+  save(); render(); hide('settings'); toast('Guardado');
 };
-$('sUndo').onclick = ()=>{
-  const k = keyOf(new Date());
-  if(!state.checkins[k]) return toast('Hoy no hay check-in');
-  if(confirm('¿Borrar el check-in de hoy?')){ delete state.checkins[k]; save(); render(); toast('Borrado'); pushCheckin(k); }
+$('sTest').onclick = async ()=>{
+  if(location.protocol === 'file:') return toast('Sin servidor (abre la app publicada)');
+  S().apiKey = $('sKey').value.trim(); save();
+  try{ const s = await api('/api/status'); toast(s.keyOk ? (s.notion ? 'Conectado a Notion' : 'Clave ok, falta Notion') : 'Clave incorrecta'); }
+  catch(e){ toast(e.message); }
 };
 $('sExport').onclick = async ()=>{
-  const copy = JSON.parse(JSON.stringify(state)); delete copy.cache; copy.settings.apiKey = '';
+  const copy = JSON.parse(JSON.stringify(state)); copy.settings.apiKey = '';
   const txt = JSON.stringify(copy);
   try{ await navigator.clipboard.writeText(txt); toast('Respaldo copiado. Guárdalo en Notas.'); }
   catch(e){ prompt('Copia este texto y guárdalo:', txt); }
@@ -1717,152 +647,38 @@ $('sImport').onclick = ()=>{
   if(!txt) return;
   try{
     const s = JSON.parse(txt);
-    if(!s.settings || !s.checkins) throw 0;
-    const key = state.settings.apiKey;
-    state = merge(s); state.settings.onboarded = true; if(!state.settings.apiKey) state.settings.apiKey = key;
-    save(); applyTheme(state.settings.theme); render(); fillSettings(); toast('Respaldo restaurado'); syncCheckins();
+    if(!s.settings || !s.weeks || typeof s.weeks !== 'object') throw 0;
+    const key = S().apiKey;
+    state = merge(s); if(!S().apiKey) S().apiKey = key;
+    save(); applyTheme(S().theme); render(); fillSettings(); toast('Respaldo restaurado');
   }catch(e){ toast('Ese texto no es un respaldo válido'); }
 };
-$('sTutorial').onclick = ()=>startOnboarding();
 
-// ---- Onboarding ----
-let ob = 0, obDraft = null;
-const OB_STEPS = [
-  {
-    html: d => '<div class="kick">Bienvenido</div><h2>Empieza tu<br>disciplina</h2>'+
-      '<p class="lead">Esta app mide <b>una sola decisión</b>: levantarte cuando suena la alarma. Todo lo demás del día se construye sobre esa victoria.</p>'+
-      '<div class="f"><label for="obName">¿Cómo te llamas?</label><input id="obName" autocomplete="off" value="'+esc(d.name||'')+'"></div>'+
-      '<div class="f"><label for="obAge">¿Cuántos años tienes?</label><input id="obAge" type="number" inputmode="numeric" min="10" max="99" value="'+(d.age||'')+'">'+
-      '<div class="hint">Lo usamos para decirte cuántas horas de sueño te recomiendan.</div></div>',
-    read: d => {
-      const n = $('obName').value.trim(); const a = parseInt($('obAge').value,10);
-      if(!n) return 'Pon tu nombre.';
-      if(!(a>=10 && a<=99)) return 'Pon una edad válida.';
-      d.name = n; d.age = a;
-    }
-  },
-  {
-    html: d => '<div class="kick">Tu por qué</div><h2>¿Para qué<br>te levantas?</h2>'+
-      '<p class="lead">Escribe tus objetivos concretos. Van a aparecer en tu inicio: son lo que vas a leer cuando <b>quieras volver a la cama</b>.</p>'+
-      '<div class="f"><label for="obGoals">Objetivos (uno por línea)</label><textarea id="obGoals" placeholder="Llegar a mis clases de las 7&#10;Llegar temprano a la oficina&#10;Recuperar el control de mi día">'+esc((d.goals||[]).join('\n'))+'</textarea></div>'+
-      '<div class="row"><div class="f"><label for="obWake">Despertar</label><input type="time" id="obWake" value="'+d.wake+'"></div>'+
-      '<div class="f"><label for="obBed">Dormir</label><input type="time" id="obBed" value="'+d.bed+'"></div></div>',
-    read: d => {
-      const g = lines($('obGoals').value);
-      if(!g.length) return 'Escribe al menos un objetivo.';
-      d.goals = g;
-      if($('obWake').value) d.wake = $('obWake').value;
-      if($('obBed').value) d.bed = $('obBed').value;
-    }
-  },
-  {
-    html: d => '<div class="kick">Cómo funciona</div><h2>El check-in</h2>'+
-      '<p class="lead">Cuando te levantes, abre la app y toca <b>ME LEVANTÉ</b>. Según la hora te toca un rango:</p>'+
-      '<div class="ranks">'+['S','A','B','C','D'].map((r,i)=>'<div><div class="mini '+r+'">'+r+'</div>'+['≤5 min','≤15 min','≤30 min','≤60 min','Más'][i]+'</div>').join('')+'</div>'+
-      '<div class="tut"><div class="n"><span>1</span></div><div><b>S y A cuentan como cumplido</b><div>Suben tu racha, te dan XP y suman soles a tu fondo de premios.</div></div></div>'+
-      '<div class="tut"><div class="n"><span>2</span></div><div><b>Nunca dos seguidas</b><div>Un día malo no borra tu racha, solo gasta tu comodín. Si fallas dos días seguidos, vuelve a cero. El domingo es libre.</div></div></div>'+
-      '<div class="tut"><div class="n"><span>3</span></div><div><b>¿Olvidaste hacer check-in?</b><div>En Registro puedes anotar un día a mano. Da la mitad de XP y no suma soles, pero no pierdes la racha.</div></div></div>'
-  },
-  {
-    html: d => '<div class="kick">Opcional</div><h2>El código<br>del baño</h2>'+
-      '<p class="lead">Si tu sueño es pesado, esto te obliga a <b>salir de la cama</b> para hacer check-in:</p>'+
-      '<div class="paper"><small>CÓDIGO DE HOY</small><b>'+(esc(d.code)||'4827')+'</b></div>'+
-      '<div class="tut"><div class="n"><span>1</span></div><div><b>Elige un número</b><div>Escríbelo en un papel y pégalo en el baño o en otro lugar lejos de la cama.</div></div></div>'+
-      '<div class="tut"><div class="n"><span>2</span></div><div><b>Para hacer check-in, tienes que ir a leerlo</b><div>La app te lo pide antes de darte el rango. Cámbialo cada cierto tiempo para no memorizarlo.</div></div></div>'+
-      '<div class="f"><label for="obCode">Tu código (déjalo vacío si no quieres usarlo)</label><input id="obCode" inputmode="numeric" autocomplete="off" value="'+esc(d.code||'')+'"></div>',
-    read: d => { d.code = $('obCode').value.trim(); }
-  },
-  {
-    html: d => '<div class="kick">Tus frases</div><h2>Lo primero<br>que escuchas</h2>'+
-      '<p class="lead">Cada vez que haces check-in sale <b>una frase al azar</b> de esta lista y, si quieres, la app la lee en voz alta. Pon cosas que te den risa o te activen. Puedes cambiarlas cuando quieras en Ajustes.</p>'+
-      '<div class="f"><label for="obMsgs">Frases (una por línea)</label><textarea id="obMsgs" style="min-height:180px">'+esc((d.messages||[]).join('\n'))+'</textarea></div>'+
-      '<div class="f"><label class="chk"><input type="checkbox" id="obVoice"'+(d.voice?' checked':'')+'> Leer la frase en voz alta</label></div>',
-    read: d => {
-      const m = lines($('obMsgs').value);
-      if(!m.length) return 'Deja al menos una frase.';
-      d.messages = m; d.voice = $('obVoice').checked;
-    }
-  },
-  {
-    html: d => '<div class="kick">Último paso</div><h2>Elige tu<br>estilo</h2>'+
-      '<p class="lead">Puedes cambiarlo cuando quieras en Ajustes.</p><div class="themes" id="obThemes"></div>',
-    after: d => themePicker($('obThemes'), d.theme, t=>{ d.theme = t; })
-  }
-];
-function startOnboarding(){
-  obDraft = JSON.parse(JSON.stringify(state.settings));
-  ob = 0; show('onb'); renderOb();
-}
-function renderOb(){
-  const st = OB_STEPS[ob];
-  $('obSteps').innerHTML = OB_STEPS.map((_,i)=>'<i class="'+(i<=ob?'on':'')+'"></i>').join('');
-  $('obBody').innerHTML = st.html(obDraft);
-  if(st.after) st.after(obDraft);
-  $('obErr').textContent = '';
-  $('obBack').style.visibility = ob===0 ? 'hidden' : 'visible';
-  $('obNext').textContent = ob===0 ? 'Empezar' : ob===OB_STEPS.length-1 ? 'Listo' : 'Siguiente';
-  $('onb').scrollTop = 0;
-}
-$('obNext').onclick = ()=>{
-  const st = OB_STEPS[ob];
-  const err = st.read ? st.read(obDraft) : null;
-  if(err){ $('obErr').textContent = err; return; }
-  if(ob < OB_STEPS.length-1){ ob++; renderOb(); return; }
-  obDraft.onboarded = true;
-  state.settings = obDraft; save();
-  applyTheme(state.settings.theme); render(); hide('onb'); go('inicio');
-  toast('Todo listo, '+state.settings.name);
-};
-$('obBack').onclick = ()=>{
-  const st = OB_STEPS[ob];
-  if(st.read) st.read(obDraft);
-  if(ob>0){ ob--; renderOb(); }
-};
-
-// ---- UI helpers ----
+// ---- Navegación ----
 function show(id){ $(id).classList.add('show'); }
 function hide(id){ $(id).classList.remove('show'); }
-let tt=null;
-function toast(m){ const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(tt); tt=setTimeout(()=>t.style.display='none',2400); }
-
-// ---- Arranque ----
-async function boot(){
-  if(!state.settings.apiKey){ conn = {checked:true, keyOk:false}; render(); return; }
-  await checkConn(); render();
-  if(online()){ syncCheckins(); loadTasks(); loadEvents(keyOf(new Date())); if(agDay!==keyOf(new Date())) loadEvents(agDay); }
-}
-applyTheme(state.settings.theme);
-// Migración única: el check-in real del martes 13/10/2026 se hizo con meta 05:00, pero ese día
-// ya regía la meta de 06:00 (acordado ese mismo día). Se recalcula rango, XP y soles.
-if(!state.settings.mig_wake600){
-  const k = '2026-10-13', r = state.checkins[k];
-  if(r && !r.manual && r.target === '05:00'){
-    r.target = wakeFor(fromKey(k)); r.rank = rankFor(toMin(r.time), toMin(r.target)); r.xp = RANKS[r.rank].xp;
-    r.money = 0; r.money = moneyFor(r.rank, k);
-    state.pendingPush = state.pendingPush||{}; state.pendingPush[k] = 1;
-  }
-  state.settings.mig_wake600 = true; save();
-}
-render(); tickClock();
-if(!state.settings.onboarded) startOnboarding();
-boot();
-let lastMinute = -1, lastDay = keyOf(new Date());
-setInterval(()=>{
-  tickClock(); renderNightCount();
-  const n = new Date(), m = n.getHours()*60+n.getMinutes(), k = keyOf(n);
-  if(k !== lastDay){ if(agDay === lastDay) agDay = k; lastDay = k; if(online()){ loadEvents(k); loadTasks(); } }
-  if(m !== lastMinute){ lastMinute = m; if(!document.querySelector('.ov.show')) render(); }
-}, 15000);
-let lastRefresh = Date.now();
-document.addEventListener('visibilitychange', ()=>{
-  if(document.hidden) return;
-  const today = keyOf(new Date());
-  if(today !== lastDay){ if(agDay === lastDay) agDay = today; lastDay = today; lastRefresh = 0; }
-  render(); tickClock();
-  if(Date.now() - lastRefresh > 60000){ lastRefresh = Date.now(); if(online()){ syncCheckins(); loadTasks(); loadEvents(today); } else boot(); }
+function toast(m){ const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(tt); tt = setTimeout(()=>t.style.display='none', 2400); }
+document.addEventListener('click', ev=>{
+  const c = ev.target.closest('[data-close]'); if(c){ if(c.dataset.close==='settings') applyTheme(S().theme); return hide(c.dataset.close); }
+  const r = ev.target.closest('[data-rv]'); if(r) return openReview(r.dataset.rv);
+  const s = ev.target.closest('[data-s]'); if(s && !ev.target.closest('.ov')) return openDetail(s.dataset.s);
 });
-if(new URLSearchParams(location.search).has('checkin')){ const c=$('cta'); if(c) c.classList.add('pulse'); }
-if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+document.querySelectorAll('.sheet').forEach(o=>o.addEventListener('click', ev=>{ if(ev.target === o){ hide(o.id); applyTheme(S().theme); } }));
+$('openSet').onclick = ()=>{ fillSettings(); show('settings'); };
+
+// Autochequeo del puntaje (solo consola).
+(function selfCheck(){
+  const a = console.assert;
+  a(weekScore('chest', {n:target('chest'), r:5}) === 100, 'meta + 5 = 100');
+  a(weekScore('chest', null) === 0, 'sin revisión = 0');
+  a(weekScore('chest', {n:99, r:0}) === 70, 'la meta topa en 70');
+  a(tierOf(0) === 0 && tierOf(400) === 2 && tierOf(99999) === 5, 'tiers');
+  a(weekKey(new Date(2026,10,30)) === '2026-11-30' && weekKey(new Date(2026,11,6)) === '2026-11-30', 'semana lun-dom');
+})();
+
+applyTheme(S().theme);
+render();
+if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
 </body>
