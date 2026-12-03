@@ -52,13 +52,78 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .skew{display:inline-block;transform:skewX(-12deg)}
 .skew>span{display:inline-block;transform:skewX(12deg)}
 
-/* Header */
-.head{display:flex;justify-content:space-between;align-items:flex-start}
-.who .hello{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.who .name{font-family:var(--display);font-size:30px;letter-spacing:.02em;line-height:1.05;text-transform:uppercase}
-.lv{margin-top:6px;background:var(--ink);color:var(--bg);font-weight:800;font-size:11px;letter-spacing:.12em;padding:3px 10px}
-.gear{width:42px;height:42px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;color:var(--muted)}
-.gear svg{width:20px;height:20px}
+/* Pestañas */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 4px}
+.tabs button{padding:11px 4px;background:var(--panel);border:1px solid var(--line);font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transform:skewX(-12deg)}
+.tabs button>span{display:inline-block;transform:skewX(12deg)}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.tabs .dot{display:inline-block;width:6px;height:6px;background:var(--hi);border-radius:50%;margin-left:6px;vertical-align:2px}
+
+/* Marco tipo ventana de juego */
+.frame{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel) 50%);border:1px solid var(--line);padding:14px 12px;
+  box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px color-mix(in srgb,var(--hi) 22%,var(--line)),0 12px 28px rgba(0,0,0,.45)}
+.frame::before,.frame::after{content:"";position:absolute;width:28px;height:4px;background:var(--acc);transform:skewX(-30deg)}
+.frame::before{left:12px;top:-2px}
+.frame::after{right:12px;bottom:-2px}
+.rib{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:400;font-size:15px;letter-spacing:.16em;text-transform:uppercase;
+  padding:6px 8px;margin:16px -4px 6px;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acc) 28%,transparent) 22%,color-mix(in srgb,var(--acc) 28%,transparent) 78%,transparent);
+  border-top:1px solid color-mix(in srgb,var(--hi) 26%,transparent);border-bottom:1px solid color-mix(in srgb,var(--hi) 26%,transparent)}
+.rib:first-child{margin-top:2px}
+
+/* Cabecera de la hoja */
+.ttl{display:flex;align-items:center;gap:12px;padding:2px 2px 12px;border-bottom:1px solid var(--line)}
+.crest{position:relative;flex:none;width:50px;height:50px}
+.crest::before{content:"";position:absolute;inset:7px;border:2px solid var(--hi);background:var(--bg);transform:rotate(45deg);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--line)}
+.crest b{position:relative;display:grid;place-items:center;height:100%;font-family:var(--display);font-weight:400;font-size:19px;color:var(--hi)}
+.who{flex:1;min-width:0}
+.who .name{font-family:var(--display);font-size:26px;letter-spacing:.03em;line-height:1.05;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .cls{font-size:13px;font-weight:700;color:var(--hi);margin-top:3px}
+.who .cls em{font-style:normal;color:var(--acc)}
+[data-theme="amarillo"] .who .cls em{color:var(--ink)}
+.who .wk{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+
+/* Escenario: ranuras a los lados y el personaje al centro */
+.stage{position:relative;display:grid;grid-template-columns:66px 1fr 66px;gap:6px;margin-top:12px}
+.col{display:flex;flex-direction:column;gap:6px;position:relative;z-index:1}
+.fig{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;
+  background:radial-gradient(ellipse 62% 52% at 50% 44%,color-mix(in srgb,var(--acc) 24%,transparent),transparent 72%),
+    repeating-linear-gradient(115deg,transparent 0 18px,rgba(255,255,255,.025) 18px 19px)}
+.fig svg{width:100%;max-height:292px;height:auto;display:block}
+.weap{display:flex;justify-content:center;gap:18px;margin-top:8px}
+.weap .slot{width:86px}
+.weap .slot .nm{max-width:none}
+.slot{width:66px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.slot .sq{position:relative;width:50px;height:50px;background:var(--bg);border:2px solid var(--q);color:var(--q);display:grid;place-items:center;
+  box-shadow:inset 0 0 14px color-mix(in srgb,var(--q) 30%,transparent),0 0 0 1px #000}
+.slot svg{width:26px;height:26px}
+.slot .nm{font-size:9.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--q);white-space:nowrap;max-width:66px;overflow:hidden;text-overflow:ellipsis}
+.slot .dur{position:absolute;left:4px;right:4px;bottom:3px;height:4px;background:rgba(255,255,255,.1)}
+.slot .dur b{display:block;height:100%;background:var(--ok)}
+.slot.dmg .dur b{background:var(--dmg)}
+.slot.brk .dur b{background:var(--brk)}
+.slot.brk svg{color:var(--brk)}
+.slot.brk .sq{animation:brk 1.8s ease-in-out infinite}
+@keyframes brk{50%{box-shadow:inset 0 0 22px color-mix(in srgb,var(--brk) 45%,transparent)}}
+.slot.lock .sq{border-color:var(--line);color:var(--line);box-shadow:0 0 0 1px #000}
+.slot.lock svg{opacity:.6}
+.slot.lock .nm{color:var(--muted);opacity:.75}
+.slot .lk{position:absolute;right:3px;top:3px;width:11px;height:11px;color:var(--muted)}
+.slot.pop .sq{animation:pop .5s ease-out}
+@keyframes pop{40%{transform:scale(1.15)}}
+.xp{position:relative;height:18px;background:var(--bg);border:1px solid var(--line);margin-top:14px;box-shadow:0 0 0 1px #000}
+.xp i{display:block;height:100%;background:linear-gradient(90deg,var(--acc-d),var(--acc));transition:width .5s}
+.xp span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;font-weight:800;letter-spacing:.12em;color:#fff;text-shadow:0 1px 2px #000}
+.bar{height:6px;background:var(--panel2);overflow:hidden;width:100%}
+.bar i{display:block;height:100%;background:var(--hi);transition:width .5s}
+
+/* Piezas del personaje */
+.pt{fill:color-mix(in srgb,var(--q) 34%,var(--bg));stroke:var(--q);stroke-width:1.3;stroke-linejoin:round;cursor:pointer}
+.pt.off{fill:color-mix(in srgb,var(--panel2) 70%,transparent);stroke:var(--muted);stroke-opacity:.5;stroke-dasharray:3 2}
+.pt.brk{stroke:var(--brk)}
+.base{fill:color-mix(in srgb,var(--ink) 7%,var(--panel));stroke:color-mix(in srgb,var(--ink) 20%,var(--line));stroke-width:1.1;stroke-linejoin:round}
+.face{fill:#000}
+.eye{fill:var(--hi)}
 
 /* CTA revisión */
 .cta{
@@ -75,54 +140,40 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .doneline{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);padding:12px 14px;font-size:14px;font-weight:700;width:100%;text-align:left}
 .doneline em{font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--muted)}
 
-/* Panel de personaje */
-.pane{position:relative;background:var(--panel);border:1px solid var(--line);padding:14px 12px 16px;overflow:hidden}
-.pane::before{content:"";position:absolute;left:50%;top:-40px;width:160px;height:420px;margin-left:-80px;background:var(--acc);opacity:.06;transform:rotate(18deg)}
-.grid{position:relative;display:grid;grid-template-columns:64px 1fr 64px;gap:10px}
-.col{display:flex;flex-direction:column;gap:10px}
-.weap{position:relative;display:flex;justify-content:center;gap:10px;margin-top:10px}
-.slot{position:relative;width:64px;height:64px;background:var(--bg);border:2px solid var(--q);color:var(--q);display:grid;place-items:center;
-  box-shadow:inset 0 0 16px color-mix(in srgb,var(--q) 28%,transparent)}
-.slot svg{width:32px;height:32px}
-.slot .dur{position:absolute;left:4px;right:4px;bottom:4px;height:4px;background:rgba(255,255,255,.08)}
-.slot .dur b{display:block;height:100%;background:var(--ok)}
-.slot.dmg .dur b{background:var(--dmg)}
-.slot.brk .dur b{background:var(--brk)}
-.slot.brk svg{color:var(--brk)}
-.slot.brk{animation:brk 1.8s ease-in-out infinite}
-@keyframes brk{50%{box-shadow:inset 0 0 22px color-mix(in srgb,var(--brk) 45%,transparent)}}
-.slot.lock{--q:var(--line);color:var(--line);box-shadow:none}
-.slot.lock svg{opacity:.55}
-.slot .lk{position:absolute;right:3px;top:3px;width:12px;height:12px;color:var(--muted)}
-.slot.pop{animation:pop .5s ease-out}
-@keyframes pop{40%{transform:scale(1.15)}}
-.fig{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0}
-.fig svg{width:100%;max-width:140px;height:auto}
-.fig .lvl{font-family:var(--display);font-size:22px;letter-spacing:.06em}
-.bar{height:6px;background:var(--panel2);overflow:hidden;width:100%}
-.bar i{display:block;height:100%;background:var(--hi);transition:width .5s}
-.fig .bar{max-width:120px}
-.fig small{font-size:11px;color:var(--muted);font-weight:600}
+/* Misiones */
+.ms{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ms:last-child{border-bottom:0}
+.ic{flex:none;width:36px;height:36px;border:1px solid var(--q);color:var(--q);display:grid;place-items:center;background:var(--bg);box-shadow:inset 0 0 10px color-mix(in srgb,var(--q) 25%,transparent)}
+.ic svg{width:20px;height:20px}
+.ms .tx,.eqr .tx{flex:1;min-width:0}
+.ms .tx b{display:block;font-size:14px;font-weight:800}
+.ms .tx small,.eqr .tx small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.ms .rs,.eqr .du{flex:none;font-family:var(--display);font-size:19px;text-align:right;line-height:1.1}
+.ms .rs b{font-weight:400}
+.ms .rs small,.eqr .du small{display:block;font-family:var(--body);font-size:9.5px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.qhint{font-size:12px;color:var(--muted);line-height:1.45;margin:10px 6px 0;font-weight:600}
 
-/* Cards */
-.card{background:var(--panel);border:1px solid var(--line);padding:16px 16px 14px}
-.card h2{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.card h2::before{content:"";width:10px;height:18px;background:var(--acc);transform:skewX(-14deg);flex:none}
-.why{list-style:none;display:flex;flex-direction:column;gap:8px}
-.why li{display:flex;gap:10px;font-size:14px;font-weight:600;line-height:1.4}
-.why li::before{content:"";flex:none;width:7px;height:7px;margin-top:6px;background:var(--hi);transform:rotate(45deg)}
+/* Estadísticas */
+.st{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 8px;font-size:14px;font-weight:600}
+.st:nth-child(even){background:rgba(255,255,255,.03)}
+.st>span{color:var(--hi)}
+.st>b{font-weight:800}
+.st small{color:var(--muted);font-weight:600;font-size:12px}
+.st[data-s]{cursor:pointer}
+.lockd{font-size:12px;color:var(--muted);padding:8px;line-height:1.5;font-weight:600}
+.lockd .lk{width:11px;height:11px;vertical-align:-1px}
+.eqr{display:flex;align-items:center;gap:10px;padding:8px 6px;cursor:pointer}
+.eqr .tx b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* Inventario */
-.inv{list-style:none}
-.inv li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.inv li:last-child{border-bottom:0}
-.inv .ic{flex:none;width:36px;height:36px;border:1px solid var(--q);color:var(--q);display:grid;place-items:center;background:var(--bg)}
-.inv .ic svg{width:20px;height:20px}
-.inv .tx{flex:1;min-width:0}
-.inv b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.inv small{font-size:12px;color:var(--muted);font-weight:600}
-.inv .du{flex:none;font-family:var(--display);font-size:18px;text-align:right}
-.inv .du small{display:block;font-family:var(--body);font-size:10px;letter-spacing:.1em}
+/* Guía */
+.guide summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-size:17px;letter-spacing:.08em;text-transform:uppercase;padding:2px 4px}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary span{color:var(--hi);transition:transform .2s}
+.guide[open] summary span{transform:rotate(90deg)}
+.guide .why{margin-top:12px}
+.why{list-style:none;display:flex;flex-direction:column;gap:9px}
+.why li{position:relative;padding-left:17px;font-size:13.5px;font-weight:500;line-height:1.45}
+.why li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;background:var(--hi);transform:rotate(45deg)}
 
 /* Overlays */
 .ov{position:fixed;inset:0;z-index:50;display:none}
@@ -160,13 +211,24 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .rate button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .rate button.on small{color:var(--on-acc)}
 
-/* Detalle de ranura */
-.qname{font-family:var(--display);font-size:26px;letter-spacing:.03em;line-height:1.1}
-.qsub{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:4px 0 14px;text-transform:uppercase}
-.hist8{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;height:90px;margin:8px 0 4px}
+/* Tarjeta de objeto */
+.ov.tip.show{display:flex}
+.tip{background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:20px}
+.tip .box{width:100%;max-width:360px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,#15151b,#09090c);border:1px solid var(--q);
+  box-shadow:inset 0 0 0 3px #000,inset 0 0 0 4px color-mix(in srgb,var(--q) 30%,transparent),0 18px 44px rgba(0,0,0,.7);padding:16px 16px 12px;animation:tipin .16s ease-out}
+@keyframes tipin{from{transform:scale(.94);opacity:0}}
+.qname{font-weight:800;font-size:19px;line-height:1.2}
+.qtier{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:3px 0 8px}
+.tl{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;margin-top:4px}
+.tl.y{color:var(--hi)}
+.tg{color:var(--ok);font-size:14px;font-weight:600;line-height:1.4;margin-top:10px}
+.tf{color:color-mix(in srgb,var(--hi) 75%,var(--ink));font-style:italic;font-size:13px;line-height:1.4;margin-top:12px}
+.tsep{height:1px;background:var(--line);margin:12px 0 10px}
+.hist8{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;height:70px;margin:8px 0 4px}
 .hist8 div{background:var(--panel2);position:relative;min-height:3px}
 .hist8 div.cur{outline:1px dashed var(--muted)}
 .hist8l{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;font-size:9px;color:var(--muted);text-align:center;font-weight:700}
+.tip .btn{margin-top:14px}
 
 /* Splash de recompensa */
 .splash{background:var(--acc);overflow:hidden}
@@ -194,51 +256,60 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 </head>
 <body>
 <div class="wrap">
-  <header class="head">
-    <div class="who">
-      <div class="hello" id="wkRange">—</div>
-      <div class="name" id="name">—</div>
-      <div class="lv skew"><span id="lvTag">NV 1</span></div>
-    </div>
-    <button class="gear" id="openSet" aria-label="Ajustes">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
-    </button>
-  </header>
+  <nav class="tabs">
+    <button class="on" aria-current="page"><span>Personaje</span></button>
+    <button id="tabRv"><span>Revisión</span></button>
+    <button id="openSet"><span>Ajustes</span></button>
+  </nav>
 
-  <div id="banner"></div>
-
-  <section class="pane">
-    <div class="grid">
-      <div class="col" id="colL"></div>
-      <div class="fig">
-        <svg viewBox="0 0 100 190" aria-hidden="true">
-          <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--hi)" stop-opacity=".35"/><stop offset="1" stop-color="var(--hi)" stop-opacity="0"/></linearGradient></defs>
-          <ellipse cx="50" cy="182" rx="34" ry="5" fill="#000" opacity=".5"/>
-          <path fill="url(#fg)" stroke="var(--line)" stroke-width="1.5" d="M50 8a15 15 0 0 1 0 30a15 15 0 0 1 0-30zM30 44h40l14 40-8 4-10-26v34l6 74h-14l-8-62-8 62H28l6-74V62L24 88l-8-4z"/>
-        </svg>
-        <div class="lvl" id="figLvl">NIVEL 1</div>
-        <div class="bar"><i id="lvBar" style="width:0"></i></div>
-        <small id="lvTxt"></small>
+  <section class="frame">
+    <div class="ttl">
+      <div class="crest"><b id="crest">1</b></div>
+      <div class="who">
+        <div class="name" id="name">—</div>
+        <div class="cls" id="cls">—</div>
+        <div class="wk" id="wkRange">—</div>
       </div>
+    </div>
+    <div class="stage">
+      <div class="col" id="colL"></div>
+      <div class="fig" id="fig"></div>
       <div class="col" id="colR"></div>
     </div>
     <div class="weap" id="colB"></div>
+    <div class="xp"><i id="lvBar" style="width:0"></i><span id="lvTxt"></span></div>
   </section>
 
-  <section class="card">
-    <h2>Equipo</h2>
-    <ul class="inv" id="inv"></ul>
+  <div id="banner"></div>
+
+  <section class="frame">
+    <div class="rib">Misiones de la semana</div>
+    <div id="quests"></div>
+    <p class="qhint">No tienes que entrar todos los días: cumple esto durante la semana y el fin de semana haz la revisión.</p>
   </section>
 
-  <section class="card" id="howCard" hidden>
-    <h2>Cómo funciona</h2>
+  <section class="frame">
+    <div class="rib">General</div>
+    <div id="stGen"></div>
+    <div class="rib">Atributos</div>
+    <div id="stAttr"></div>
+    <div class="rib">Equipo</div>
+    <div id="stEq"></div>
+  </section>
+
+  <details class="frame guide" id="how">
+    <summary>¿Cómo funciona?<span>›</span></summary>
     <ul class="why">
-      <li>Cada ranura es un área de tu vida. Por ahora hay 4 activas; las demás se desbloquean después.</li>
-      <li>Una vez por semana haces la revisión (unos 10 min). Eso es todo lo que pide la app.</li>
-      <li>La <b>calidad</b> del objeto sube con tu progreso acumulado y nunca baja.</li>
-      <li>La <b>durabilidad</b> refleja tus últimas 4 semanas. Si abandonas un área, se daña; si vuelves, se repara.</li>
+      <li>Cada ranura es un área de tu vida. Hoy hay 4 activas: <b>Mente, Cuerpo, Finanzas y Trabajo</b>. Las otras 6 se desbloquean cuando esas 4 sean costumbre.</li>
+      <li>No tienes que entrar todos los días. Cumple tus <b>misiones</b> durante la semana y haz la <b>revisión semanal</b> (unos 10 min, mejor el fin de semana).</li>
+      <li>En la revisión pones un número por área y te calificas del 1 al 5. Cada área da hasta <b>100 XP</b> por semana: 70 por cumplir la meta y 30 por tu calificación.</li>
+      <li>La <b>calidad</b> (el color del objeto) sube con el XP acumulado y nunca baja:
+        <b style="color:#9d9d9d">Pobre</b> → <b style="color:#fff">Común</b> → <b style="color:#1eff00">Poco común</b> → <b style="color:#2f8fff">Raro</b> → <b style="color:#b35cff">Épico</b> → <b style="color:#ff8000">Legendario</b>.</li>
+      <li>La <b>durabilidad</b> (la barrita de cada ranura) son tus últimas 4 semanas. Si abandonas un área se daña (amarilla) o se rompe (roja). Si vuelves, se repara.</li>
+      <li>Cada <b>atributo</b> es el nivel de su objeto: sube 1 por cada 20 XP de esa área. Tu <b>nivel</b> sube cada 150 XP sumando todo.</li>
+      <li>Toca cualquier ranura, pieza del personaje o misión para ver su detalle.</li>
     </ul>
-  </section>
+  </details>
 </div>
 
 <!-- Revisión semanal -->
@@ -251,20 +322,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <button class="btn sec" data-close="review">Cancelar</button>
 </div></div>
 
-<!-- Detalle de ranura -->
-<div class="ov sheet" id="detail"><div class="box">
-  <div class="label" id="dtSlot"></div>
-  <div class="qname" id="dtName"></div>
-  <div class="qsub" id="dtSub"></div>
-  <div id="dtBody"></div>
-  <button class="btn sec" data-close="detail">Cerrar</button>
-</div></div>
+<!-- Detalle de ranura: tarjeta tipo objeto -->
+<div class="ov tip" id="detail"><div class="box" id="dtBox"></div></div>
 
 <!-- Ajustes -->
 <div class="ov sheet" id="settings"><div class="box">
   <h3>Ajustes</h3>
   <p class="sd">Las metas definen cuánto necesitas para llenar cada ranura en una semana.</p>
   <label class="f"><span>Nombre</span><input id="sName" maxlength="24"></label>
+  <label class="f"><span>Clase (tu título)</span><input id="sCls" maxlength="28" placeholder="Estudiante de Derecho"></label>
   <label class="f"><span>Práctica mental</span><input id="sPractice" maxlength="30" placeholder="journaling, meditación..."></label>
   <div class="row2">
     <label class="f"><span>Sesiones / semana</span><input id="sMind" type="number" min="1" max="14" inputmode="numeric"></label>
@@ -368,7 +434,7 @@ const rangeLbl = k => dayLbl(k)+' – '+dayLbl(addDays(k,6));
 // ---- Estado ----
 function defaults(){
   return {
-    settings:{ name:'', theme:'rojo', apiKey:'', practice:'journaling', mindTarget:3, bodyTarget:3, workTarget:5, budget:0 },
+    settings:{ name:'', theme:'rojo', apiKey:'', cls:'Estudiante de Derecho', practice:'journaling', mindTarget:3, bodyTarget:3, workTarget:5, budget:0 },
     start: weekKey(new Date()),
     weeks:{} // 'YYYY-MM-DD' (lunes) -> {head:{n,r}, chest:{n,r}, waist:{n,r}, off:{n,r}, at}
   };
@@ -450,25 +516,77 @@ function applyTheme(id){
 }
 
 // ---- Render ----
+const FLAVOR = {
+  head:'Una mente en calma ve más lejos.',
+  back:'Cómo te presentas también es una forma de respeto.',
+  chest:'El cuerpo es el primer equipo que te dieron.',
+  waist:'Quien sabe a dónde va su oro no depende de la suerte.',
+  feet:'Los grandes viajes se hacen de pasos aburridos.',
+  ring1:'Los que estaban antes de que empezaras.',
+  ring2:'Nadie sube de nivel solo.',
+  trinket:'Saber para qué haces todo esto.',
+  main:'Cada artículo leído es un hechizo aprendido.',
+  off:'El oficio se forja tarea por tarea.'
+};
 function slotBtn(s){
-  if(!s.on) return '<button class="slot lock" data-s="'+s.id+'" aria-label="'+s.slot+': '+s.area+' (bloqueada)">'+svg(s.id)+LOCK+'</button>';
+  if(!s.on) return '<button class="slot lock" data-s="'+s.id+'" aria-label="'+s.slot+': '+s.area+' (bloqueada)"><span class="sq">'+svg(s.id)+LOCK+'</span><span class="nm">'+s.area+'</span></button>';
   const it = itemOf(s.id);
   return '<button class="slot '+durCls(it.dur)+'" data-s="'+s.id+'" style="--q:'+it.tier.c+'" aria-label="'+s.slot+': '+esc(it.name)+'">'+
-    svg(s.id)+'<i class="dur"><b style="width:'+it.dur+'%"></b></i></button>';
+    '<span class="sq">'+svg(s.id)+'<i class="dur"><b style="width:'+it.dur+'%"></b></i></span><span class="nm">'+s.area+'</span></button>';
 }
+// Muñeco: cada pieza se pinta con el color de calidad de su ranura; las bloqueadas salen punteadas.
+function figure(){
+  const part = (id, inner) => {
+    const s = SLOTS.find(x=>x.id===id);
+    if(!s.on) return '<g class="pt off" data-s="'+id+'">'+inner+'</g>';
+    const it = itemOf(id);
+    return '<g class="pt '+durCls(it.dur)+'" data-s="'+id+'" style="--q:'+it.tier.c+'">'+inner+'</g>';
+  };
+  const base = inner => '<g class="base">'+inner+'</g>';
+  return '<svg viewBox="0 0 120 210" role="img" aria-label="Tu personaje">'+
+    '<ellipse cx="60" cy="200" rx="40" ry="5" fill="#000" opacity=".55"/>'+
+    part('back','<path d="M43 46Q60 40 77 46L95 192Q60 200 25 192Z"/>')+
+    base('<path d="M43 106H59L57 168H46Z"/><path d="M61 106H77L74 168H63Z"/>')+
+    part('feet','<path d="M45 166H57L58 190H39L41 181Z"/><path d="M63 166H75L79 181L81 190H62Z"/>')+
+    base('<path d="M39 50L30 56L23 100L30 102L38 68Z"/><path d="M81 50L90 56L97 100L90 102L82 68Z"/>')+
+    part('chest','<path d="M44 44H76L83 58L78 100H42L37 58Z"/><path d="M60 47V98" fill="none"/>')+
+    part('waist','<path d="M41 98H79V108H41Z"/><path d="M56 96H64V110H56Z"/>')+
+    part('head','<path d="M46 36Q46 13 60 12Q74 13 74 36L71 45Q60 49 49 45Z"/>')+
+    '<ellipse class="face" cx="60" cy="31" rx="7.5" ry="9.5"/><circle class="eye" cx="57" cy="31" r="1.2"/><circle class="eye" cx="63" cy="31" r="1.2"/>'+
+    part('trinket','<path d="M60 49L64 54L60 60L56 54Z"/>')+
+    part('main','<path d="M24 111H28L27 170L25 173L23 170Z"/><path d="M18 108L34 107V110L18 111Z"/>')+
+    base('<circle cx="26" cy="105" r="4.5"/><circle cx="94" cy="105" r="4.5"/>')+
+    part('ring1','<circle cx="26" cy="105" r="2"/>')+
+    part('ring2','<circle cx="94" cy="105" r="2"/>')+
+    part('off','<path d="M84 94H104V114Q104 128 94 134Q84 128 84 114Z"/><path d="M94 98V128M88 108H100" fill="none"/>')+
+    '</svg>';
+}
+function questTxt(id){
+  const p = S().practice || 'práctica mental';
+  return {
+    head: p.charAt(0).toUpperCase()+p.slice(1)+' · '+target('head')+' veces',
+    chest:'Entrenar · '+target('chest')+' veces',
+    waist: Number(S().budget) ? 'Gastar máximo S/ '+S().budget : 'Anotar lo que gastas (sin presupuesto: medio puntaje)',
+    off:'Terminar '+target('off')+' tareas de Pertel'
+  }[id];
+}
+const scoreCol = v => v >= 70 ? 'var(--ok)' : v >= 40 ? 'var(--dmg)' : 'var(--brk)';
+const row = (k, v) => '<div class="st"><span>'+k+'</span><b>'+v+'</b></div>';
 function render(){
   const now = new Date(), cur = weekKey(now), prev = addDays(cur,-7);
+  const pts = allPts(), lv = 1 + Math.floor(pts/LV_PTS), into = pts % LV_PTS, wk = state.weeks[cur];
   $('name').textContent = S().name || 'Aventurero';
+  $('crest').textContent = lv;
+  $('cls').innerHTML = 'Nivel '+lv+' <em>'+esc(S().cls || 'Aventurero')+'</em>';
   $('wkRange').textContent = 'Semana '+rangeLbl(cur);
-  const pts = allPts(), lv = 1 + Math.floor(pts/LV_PTS);
-  $('lvTag').textContent = 'NV '+lv;
-  $('figLvl').textContent = 'NIVEL '+lv;
-  $('lvBar').style.width = Math.round(100*(pts % LV_PTS)/LV_PTS)+'%';
-  $('lvTxt').textContent = (LV_PTS - pts % LV_PTS)+' pts para NV '+(lv+1);
+  $('lvBar').style.width = Math.round(100*into/LV_PTS)+'%';
+  $('lvTxt').textContent = into+' / '+LV_PTS+' XP · NIVEL '+(lv+1);
+  $('tabRv').dataset.rv = cur;
+  $('tabRv').innerHTML = '<span>Revisión'+(wk ? '' : '<i class="dot"></i>')+'</span>';
 
   let b = '';
   const missPrev = !state.weeks[prev] && prev >= state.start;
-  if(!state.weeks[cur]){
+  if(!wk){
     const wkend = now.getDay() === 0 || now.getDay() >= 5;
     b += '<button class="cta" data-rv="'+cur+'"><span>REVISIÓN SEMANAL<small>'+(wkend ? 'Es fin de semana: buen momento para hacerla.' : 'Hazla cuando quieras antes del domingo.')+'</small></span></button>';
   } else {
@@ -480,17 +598,39 @@ function render(){
   $('colL').innerHTML = SLOTS.filter(s=>s.side==='L').map(slotBtn).join('');
   $('colR').innerHTML = SLOTS.filter(s=>s.side==='R').map(slotBtn).join('');
   $('colB').innerHTML = SLOTS.filter(s=>s.side==='B').map(slotBtn).join('');
+  $('fig').innerHTML = figure();
 
-  $('inv').innerHTML = SLOTS.filter(s=>s.on).map(s=>{
-    const it = itemOf(s.id);
-    return '<li data-s="'+s.id+'"><span class="ic" style="--q:'+it.tier.c+'">'+svg(s.id)+'</span>'+
-      '<div class="tx"><b style="color:'+it.tier.c+'">'+esc(it.name)+'</b><small>'+s.stat+' '+it.ilvl+' · '+s.area+'</small></div>'+
-      '<div class="du" style="color:var(--'+(durCls(it.dur)||'ok')+')">'+it.dur+'%<small>'+durTxt(it.dur)+'</small></div></li>';
+  // Misiones: lo que hay que hacer esta semana, y el puntaje si ya se revisó.
+  $('quests').innerHTML = ACTIVE.map(id=>{
+    const s = SLOTS.find(x=>x.id===id), it = itemOf(id), e = wk && wk[id], v = weekScore(id, e);
+    const rs = e ? '<b style="color:'+scoreCol(v)+'">'+v+'</b><small>PTS</small>' : '<small>EN CURSO</small>';
+    return '<div class="ms" data-s="'+id+'" style="--q:'+it.tier.c+'"><span class="ic">'+svg(id)+'</span>'+
+      '<div class="tx"><b>'+s.area+'</b><small>'+esc(questTxt(id))+'</small></div><div class="rs">'+rs+'</div></div>';
   }).join('');
-  $('howCard').hidden = Object.keys(state.weeks).length >= 2;
+
+  const nWeeks = Object.keys(state.weeks).length;
+  $('stGen').innerHTML =
+    row('Nivel', lv) +
+    row('Experiencia total', pts+' XP') +
+    row('Para nivel '+(lv+1), (LV_PTS-into)+' XP') +
+    row('Semanas revisadas', nWeeks) +
+    row('Esta semana', wk ? '<span style="color:var(--ok)">+'+ACTIVE.reduce((a,id)=>a+weekScore(id,wk[id]),0)+' XP</span>' : '<span style="color:var(--muted)">Sin revisar</span>');
+
+  $('stAttr').innerHTML = SLOTS.filter(s=>s.on).map(s=>{
+    const it = itemOf(s.id);
+    return '<div class="st" data-s="'+s.id+'"><span>'+s.stat+' <small>· '+s.area+'</small></span><b style="color:'+it.tier.c+'">'+it.ilvl+'</b></div>';
+  }).join('') +
+    '<div class="lockd">'+LOCK+' Bloqueados: '+SLOTS.filter(s=>!s.on).map(s=>s.stat+' ('+s.area+')').join(' · ')+'</div>';
+
+  $('stEq').innerHTML = SLOTS.filter(s=>s.on).map(s=>{
+    const it = itemOf(s.id);
+    return '<div class="eqr" data-s="'+s.id+'"><span class="ic" style="--q:'+it.tier.c+'">'+svg(s.id)+'</span>'+
+      '<div class="tx"><b style="color:'+it.tier.c+'">'+esc(it.name)+'</b><small>'+it.tier.nm+' · '+s.slot+'</small></div>'+
+      '<div class="du" style="color:var(--'+(durCls(it.dur)||'ok')+')">'+it.dur+'%<small>'+durTxt(it.dur)+'</small></div></div>';
+  }).join('');
 }
 
-// ---- Detalle de ranura ----
+// ---- Detalle de ranura (tarjeta tipo objeto) ----
 function raiseTxt(id){
   return {
     head:'Hacer '+esc(S().practice)+' '+target('head')+' veces por semana y calificar cómo estuvo tu cabeza.',
@@ -502,26 +642,34 @@ function raiseTxt(id){
 }
 function openDetail(id){
   const s = SLOTS.find(x=>x.id===id);
-  $('dtSlot').textContent = s.slot+' · '+s.area;
+  let h, q;
   if(!s.on){
-    $('dtName').textContent = 'Ranura bloqueada'; $('dtName').style.color = 'var(--muted)';
-    $('dtSub').textContent = s.stat;
-    $('dtBody').innerHTML = '<p class="sd">Esta área ('+s.area+') se activa en una versión futura. Primero, que las 4 activas se vuelvan costumbre.</p>';
-    return show('detail');
+    q = 'var(--line)';
+    h = '<div class="qname" style="color:var(--muted)">Ranura vacía</div>'+
+      '<div class="qtier" style="color:var(--muted)">Bloqueada</div>'+
+      '<div class="tl"><span>'+s.slot+'</span><span>'+s.area+'</span></div>'+
+      '<div class="tl"><span>Atributo: '+s.stat+'</span></div>'+
+      '<p class="tg" style="color:var(--muted)">Se desbloquea cuando Mente, Cuerpo, Finanzas y Trabajo ya sean costumbre.</p>';
+  } else {
+    const it = itemOf(id), next = TIERS[it.t+1], cur = weekKey(new Date()), ks = [];
+    for(let i=7; i>=0; i--) ks.push(addDays(cur,-7*i));
+    q = it.tier.c;
+    h = '<div class="qname" style="color:'+q+'">'+esc(it.name)+'</div>'+
+      '<div class="qtier" style="color:'+q+'">'+it.tier.nm+'</div>'+
+      '<div class="tl"><span>'+s.slot+'</span><span>'+s.area+'</span></div>'+
+      '<div class="tl y"><span>Nivel de objeto '+it.ilvl+'</span></div>'+
+      '<div class="tl"><span>+'+it.ilvl+' '+s.stat+'</span></div>'+
+      '<div class="tl"><span>Durabilidad '+it.dur+' / 100</span><span style="color:var(--'+(durCls(it.dur)||'ok')+')">'+durTxt(it.dur)+'</span></div>'+
+      '<p class="tg">Cómo sube: '+raiseTxt(id)+'</p>'+
+      '<div class="tsep"></div>'+
+      '<div class="label">Últimas 8 semanas</div>'+
+      '<div class="hist8">'+ks.map(k=>{ const v = scoreOf(id,k); return '<div class="'+(k===cur?'cur':'')+'" style="height:'+Math.max(3,v)+'%;'+(v?'background:'+q:'')+'" title="'+v+'"></div>'; }).join('')+'</div>'+
+      '<div class="hist8l">'+ks.map(k=>'<span>'+fromKey(k).getDate()+'</span>').join('')+'</div>'+
+      '<div class="tl y" style="margin-top:12px"><span>'+(next ? 'Faltan '+(next.min-it.total)+' pts para <b style="color:'+next.c+'">'+next.nm+'</b>' : 'Calidad máxima. Mantén la durabilidad.')+'</span></div>';
   }
-  const it = itemOf(id), next = TIERS[it.t+1];
-  $('dtName').textContent = it.name; $('dtName').style.color = it.tier.c;
-  $('dtSub').textContent = it.tier.nm+' · Nivel de objeto '+it.ilvl+' · '+s.stat;
-  const cur = weekKey(new Date()), ks = [];
-  for(let i=7; i>=0; i--) ks.push(addDays(cur,-7*i));
-  $('dtBody').innerHTML =
-    '<div class="label">Durabilidad</div>'+
-    '<div style="display:flex;align-items:center;gap:10px;margin:6px 0 14px"><div class="bar" style="height:10px"><i style="width:'+it.dur+'%;background:var(--'+(durCls(it.dur)||'ok')+')"></i></div><b style="font-family:var(--display);font-size:20px">'+it.dur+'%</b></div>'+
-    '<div class="label">Últimas 8 semanas</div>'+
-    '<div class="hist8">'+ks.map(k=>{ const v = scoreOf(id,k); return '<div class="'+(k===cur?'cur':'')+'" style="height:'+Math.max(3,v)+'%;'+(v?'background:'+it.tier.c:'')+'" title="'+v+'"></div>'; }).join('')+'</div>'+
-    '<div class="hist8l">'+ks.map(k=>'<span>'+fromKey(k).getDate()+'</span>').join('')+'</div>'+
-    '<p class="sd" style="margin-top:14px"><b style="color:var(--ink)">Qué la sube:</b> '+raiseTxt(id)+'</p>'+
-    '<p class="sd">'+(next ? 'Faltan <b style="color:'+next.c+'">'+(next.min-it.total)+' pts</b> para calidad '+next.nm+'.' : 'Calidad máxima. Mantén la durabilidad.')+'</p>';
+  h += '<p class="tf">“'+FLAVOR[id]+'”</p><button class="btn sec" data-close="detail">Cerrar</button>';
+  $('dtBox').style.setProperty('--q', q);
+  $('dtBox').innerHTML = h;
   show('detail');
 }
 
@@ -605,7 +753,7 @@ $('gain').onclick = ()=>{ hide('gain'); document.querySelectorAll('.slot:not(.lo
 // ---- Ajustes ----
 let pickTheme = null;
 function fillSettings(){
-  $('sName').value = S().name; $('sPractice').value = S().practice;
+  $('sName').value = S().name; $('sCls').value = S().cls || ''; $('sPractice').value = S().practice;
   $('sMind').value = S().mindTarget; $('sBody').value = S().bodyTarget; $('sWork').value = S().workTarget;
   $('sBudget').value = Number(S().budget) || ''; $('sKey').value = S().apiKey;
   pickTheme = S().theme;
@@ -621,6 +769,7 @@ const clampInt = (v, lo, hi, def) => { const n = Math.round(Number(v)); return n
 $('sSave').onclick = ()=>{
   const s = S();
   s.name = $('sName').value.trim().slice(0,24);
+  s.cls = $('sCls').value.trim().slice(0,28) || 'Aventurero';
   s.practice = $('sPractice').value.trim().slice(0,30) || 'journaling';
   s.mindTarget = clampInt($('sMind').value, 1, 14, s.mindTarget);
   s.bodyTarget = clampInt($('sBody').value, 1, 14, s.bodyTarget);
@@ -663,7 +812,7 @@ document.addEventListener('click', ev=>{
   const r = ev.target.closest('[data-rv]'); if(r) return openReview(r.dataset.rv);
   const s = ev.target.closest('[data-s]'); if(s && !ev.target.closest('.ov')) return openDetail(s.dataset.s);
 });
-document.querySelectorAll('.sheet').forEach(o=>o.addEventListener('click', ev=>{ if(ev.target === o){ hide(o.id); applyTheme(S().theme); } }));
+document.querySelectorAll('.sheet,.tip').forEach(o=>o.addEventListener('click', ev=>{ if(ev.target === o){ hide(o.id); applyTheme(S().theme); } }));
 $('openSet').onclick = ()=>{ fillSettings(); show('settings'); };
 
 // Autochequeo del puntaje (solo consola).
@@ -678,6 +827,7 @@ $('openSet').onclick = ()=>{ fillSettings(); show('settings'); };
 
 applyTheme(S().theme);
 render();
+$('how').open = Object.keys(state.weeks).length < 2; // la guía abierta al empezar
 if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
