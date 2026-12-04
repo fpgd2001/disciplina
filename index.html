@@ -82,6 +82,22 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .who .cls em{font-style:normal;color:var(--acc)}
 [data-theme="amarillo"] .who .cls em{color:var(--ink)}
 .who .wk{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+/* Bolsa: saldo que viene de Wallet */
+.bolsa{flex:none;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:2px;
+  padding:0 4px 0 14px;border:0;border-left:1px solid var(--line);background:none;color:var(--text);font:inherit;cursor:pointer}
+.bolsa[hidden]{display:none}
+.bolsa small{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.bolsa b{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.02em;color:var(--hi);white-space:nowrap}
+.bolsa b svg{width:15px;height:15px}
+.bolsa.old b{opacity:.55}
+@media (max-width:440px){
+  .ttl{gap:10px}
+  .bolsa{padding-left:10px}
+  .bolsa b{font-size:17px;gap:4px}
+  .bolsa b svg{width:13px;height:13px}
+  .who .cls{font-size:12px}
+  .who .wk{letter-spacing:.08em}
+}
 
 /* Escenario: ranuras a los lados y el personaje al centro */
 .stage{position:relative;display:grid;grid-template-columns:66px 1fr 66px;gap:6px;margin-top:12px}
@@ -270,6 +286,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
         <div class="cls" id="cls">—</div>
         <div class="wk" id="wkRange">—</div>
       </div>
+      <button class="bolsa" id="bolsa" hidden aria-label="Bolsa (saldo en Wallet). Toca para actualizar"></button>
     </div>
     <div class="stage">
       <div class="col" id="colL"></div>
@@ -508,6 +525,29 @@ async function pertelDone(k){
   return d.tasks.filter(t => t.source==='pertel' && t.done && t.edited && new Date(t.edited) >= from && new Date(t.edited) < to).length;
 }
 
+// ---- Bolsa (saldo de Wallet) ----
+// Se guarda el último saldo para mostrarlo aunque no haya internet.
+const COIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h4a1.5 1.5 0 0 1 0 3h-3"/></svg>';
+const money = n => Number(n).toLocaleString('es-PE', {minimumFractionDigits:2, maximumFractionDigits:2});
+function renderBolsa(stale){
+  const b = state.bolsa, el = $('bolsa');
+  el.hidden = !b;
+  if(!b) return;
+  el.classList.toggle('old', !!stale);
+  el.innerHTML = '<small>Bolsa</small><b>'+COIN+'S/ '+money(b.total)+'</b>';
+}
+async function refreshBolsa(manual){
+  if(!canApi()) return;
+  try{
+    const d = await api('/api/wallet');
+    state.bolsa = {total:d.total, accounts:d.accounts, at:d.at}; save(); renderBolsa();
+    if(manual) toast('Bolsa actualizada');
+  }catch(e){
+    renderBolsa(true);
+    if(manual) toast(e.message);
+  }
+}
+
 // ---- Tema ----
 function applyTheme(id){
   const t = THEMES.find(x=>x.id===id) || THEMES[0];
@@ -660,6 +700,7 @@ function openDetail(id){
       '<div class="tl y"><span>Nivel de objeto '+it.ilvl+'</span></div>'+
       '<div class="tl"><span>+'+it.ilvl+' '+s.stat+'</span></div>'+
       '<div class="tl"><span>Durabilidad '+it.dur+' / 100</span><span style="color:var(--'+(durCls(it.dur)||'ok')+')">'+durTxt(it.dur)+'</span></div>'+
+      (id==='waist' && state.bolsa ? '<div class="tl y"><span>Bolsa: S/ '+money(state.bolsa.total)+'</span><span style="color:var(--muted)">'+esc(state.bolsa.accounts.map(a=>a.name).join(' · '))+'</span></div>' : '')+
       '<p class="tg">Cómo sube: '+raiseTxt(id)+'</p>'+
       '<div class="tsep"></div>'+
       '<div class="label">Últimas 8 semanas</div>'+
@@ -782,7 +823,7 @@ $('sSave').onclick = ()=>{
 $('sTest').onclick = async ()=>{
   if(location.protocol === 'file:') return toast('Sin servidor (abre la app publicada)');
   S().apiKey = $('sKey').value.trim(); save();
-  try{ const s = await api('/api/status'); toast(s.keyOk ? (s.notion ? 'Conectado a Notion' : 'Clave ok, falta Notion') : 'Clave incorrecta'); }
+  try{ const s = await api('/api/status'); toast(s.keyOk ? (s.notion ? 'Conectado a Notion' : 'Clave ok, falta Notion') + (s.wallet ? ' y Wallet' : '') : 'Clave incorrecta'); if(s.keyOk) refreshBolsa(); }
   catch(e){ toast(e.message); }
 };
 $('sExport').onclick = async ()=>{
@@ -814,6 +855,8 @@ document.addEventListener('click', ev=>{
 });
 document.querySelectorAll('.sheet,.tip').forEach(o=>o.addEventListener('click', ev=>{ if(ev.target === o){ hide(o.id); applyTheme(S().theme); } }));
 $('openSet').onclick = ()=>{ fillSettings(); show('settings'); };
+$('bolsa').onclick = ()=>refreshBolsa(true);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) refreshBolsa(); }); // al volver a la app
 
 // Autochequeo del puntaje (solo consola).
 (function selfCheck(){
@@ -827,6 +870,7 @@ $('openSet').onclick = ()=>{ fillSettings(); show('settings'); };
 
 applyTheme(S().theme);
 render();
+renderBolsa(); refreshBolsa();
 $('how').open = Object.keys(state.weeks).length < 2; // la guía abierta al empezar
 if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();

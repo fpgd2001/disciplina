@@ -20,6 +20,9 @@ Idioma de la app y de las conversaciones: **español (Perú), tono informal y di
   - `status.js` — qué está configurado y si la clave coincide (sin revelar llaves).
   - `tasks.js` — lee/crea/completa tareas en Notion (bases "U" y "Pertel"). `?days=N` trae
     también las hechas en los últimos N días (la revisión cuenta las de Pertel de esa semana).
+  - `wallet.js` — saldo de la "bolsa" desde la app Wallet (BudgetBakers, API REST, requiere
+    Premium). Suma las cuentas en PEN que no están archivadas ni "excluidas de estadísticas"
+    (eso se controla desde Wallet). La app guarda el último saldo en `state.bolsa`.
   - `checkins.js`, `calendar.js` — de la v3; la app actual no los usa.
   - `_lib/util.js` — auth, cliente de Notion (API `2022-06-28`), IDs de las bases.
 - Deploy: push a `main` en GitHub → Vercel publica solo.
@@ -27,7 +30,8 @@ Idioma de la app y de las conversaciones: **español (Perú), tono informal y di
 ## Variables de entorno (Vercel)
 
 `APP_KEY` (clave que la app manda en el header `x-app-key`, codificada con encodeURIComponent),
-`NOTION_TOKEN`, `GCAL_ICS_URL`. Opcionales: `NOTION_DB_U`, `NOTION_DB_PERTEL`, `NOTION_DB_CHECKINS`.
+`NOTION_TOKEN`, `GCAL_ICS_URL`, `WALLET_TOKEN` (de web.budgetbakers.com/settings/rest-api). Opcionales:
+`WALLET_CURRENCY` (por defecto PEN), `NOTION_DB_U`, `NOTION_DB_PERTEL`, `NOTION_DB_CHECKINS`.
 Nunca pongas llaves en el código ni en commits.
 
 ## Reglas del sistema (acordadas con Francisco — no cambiar sin preguntarle)

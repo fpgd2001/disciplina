@@ -8,6 +8,7 @@ module.exports = (req, res) => {
     appKey: !!key,
     notion: !!clean(process.env.NOTION_TOKEN),
     calendar: !!clean(process.env.GCAL_ICS_URL),
+    wallet: !!clean(process.env.WALLET_TOKEN),
     keyOk: !!key && sent === key,
     // Solo largos, para detectar espacios o caracteres de más sin revelar la clave.
     keyLen: key.length,
